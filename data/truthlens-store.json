@@ -1,6 +1,2381 @@
 {
   "scans": [
     {
+      "id": "c9360031-fbda-4d58-8785-59c29b0a20b8",
+      "createdAt": "2026-11-30T15:10:46.947Z",
+      "contentType": "payment_image",
+      "inputPreview": "test-proof.png — Buyer sent this screenshot claiming Rs 2500 paid",
+      "fileName": "test-proof.png",
+      "fileSize": 68,
+      "riskLevel": "Unable to Determine",
+      "riskScore": null,
+      "confidence": "Low",
+      "summary": "Image is completely black with no visible payment details. Always check your official bank or UPI app before confirming receipt.",
+      "signals": [
+        {
+          "id": "ai-sig-1",
+          "category": "Payment Claim",
+          "title": "Unverified payment claim text",
+          "detail": "Sender claims Rs 2500 was paid without readable visual or transaction ID proof. (Evidence: \"Buyer sent this screenshot claiming Rs 2500 paid\")",
+          "evidence": "Buyer sent this screenshot claiming Rs 2500 paid",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-bank-settlement",
+          "category": "Unverified Settlement",
+          "title": "Actual bank/UPI settlement unverified",
+          "detail": "Image inspection cannot verify banking ledger settlement; confirm actual balance credit directly inside your official bank or UPI app.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [],
+      "safeNextSteps": [
+        {
+          "title": "Verify in official app",
+          "description": "Open your official bank or UPI app directly to check if Rs 2500 settled.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Request a clear receipt",
+          "description": "Ask the buyer for a legible screenshot showing UPI reference ID, date, and status.",
+          "priority": "verify"
+        },
+        {
+          "title": "Hold goods or services",
+          "description": "Do not release items or refunds until funds appear in your bank statement.",
+          "priority": "immediate"
+        }
+      ],
+      "safeReplySuggestions": [
+        "The screenshot you sent is blank. Please share a clear receipt with the transaction ID while I check my bank app.",
+        "I cannot verify payment from a blank image. I will confirm once Rs 2500 reflects in my bank account."
+      ],
+      "limitations": [
+        "Screenshot pixels alone cannot prove or disprove bank settlement. Always verify actual credit inside your official bank or UPI app.",
+        "Image contains no legible text, transaction ID, or receipt layout to analyze.",
+        "Screenshots alone cannot prove payment; settlement must be verified in your official banking app.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen"
+      }
+    },
+    {
+      "id": "f8f85025-fb7b-43f4-b4b5-fe7f4ab05fbc",
+      "createdAt": "2026-11-30T15:10:35.214Z",
+      "contentType": "document",
+      "inputPreview": "OFFER OF APPOINTMENT — Work From Home Data Analyst\r\nSalary: Rs. 85,000/month for 2 hours daily.\r\nContact HR Manager via WhatsApp or hr.globa",
+      "riskLevel": "Critical Risk",
+      "riskScore": 92,
+      "confidence": "High",
+      "summary": "Job offer demands upfront 'refundable' fee for equipment dispatch within an artificial deadline. Use of free webmail and unrealistic salary for minimal hours indicates high-probability employment fraud.",
+      "signals": [
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"within 4 hours\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "within 4 hours",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-job-fee",
+          "category": "Advance-Fee Demand",
+          "title": "Requests upfront registration or security fee",
+          "detail": "Matched fee phrase \"security deposit\". Asking candidates to pay upfront registration, training, or equipment deposits is a classic advance-fee job scam indicator.",
+          "evidence": "security deposit",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-free-email-hr",
+          "category": "Identity Mismatch",
+          "title": "Recruitment text uses free webmail address",
+          "detail": "Found personal webmail address \"hr.globalrecruit99@gmail.com\" in a recruitment/HR context instead of an official corporate domain.",
+          "evidence": "hr.globalrecruit99@gmail.com",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Financial Demand",
+          "title": "Upfront Fee Request",
+          "detail": "Candidate asked to pay security deposit before receiving equipment. (Evidence: \"pay a refundable registration and security deposit of Rs. 2,499\")",
+          "evidence": "pay a refundable registration and security deposit of Rs. 2,499",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Urgency",
+          "title": "Artificial Deadline",
+          "detail": "Payment required within a very short, pressured timeframe. (Evidence: \"within 4 hours\")",
+          "evidence": "within 4 hours",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Identity Verification",
+          "title": "Unverified Contact Channel",
+          "detail": "Recruitment conducted via personal email rather than corporate domain. (Evidence: \"hr.globalrecruit99@gmail.com\")",
+          "evidence": "hr.globalrecruit99@gmail.com",
+          "severity": "warning",
+          "source": "observed_evidence"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Urgency/Scarcity",
+          "basis": "observed",
+          "explanation": "Forces hasty decision to bypass critical thinking.",
+          "quoteOrTrigger": "within 4 hours"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "inferred",
+          "explanation": "Mimics HR process to legitimize illegal fee collection.",
+          "quoteOrTrigger": "Contact HR Manager"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Stop Payment Immediately",
+          "description": "Do not transfer any money; legitimate employers never charge for equipment.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official Channels",
+          "description": "Contact the claimed company directly through their official website, not the provided email.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report to Cybercrime",
+          "description": "If money was sent, file a complaint at cybercrime.gov.in or dial 1930 immediately.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [
+        "I do not pay fees for job appointments. Please remove my details.",
+        "This request violates standard hiring practices; I am reporting this number."
+      ],
+      "limitations": [
+        "Document text analyzed; external domain reputation and redirect chains not checked.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "2254bcc8-9b00-4412-a902-950d9b1d99a3",
+      "createdAt": "2026-11-30T15:10:29.973Z",
+      "contentType": "qr",
+      "inputPreview": "upi://pay?pa=scammer@ybl&pn=KYC%20Refund&am=4999",
+      "qrPayload": "upi://pay?pa=scammer@ybl&pn=KYC%20Refund&am=4999",
+      "riskLevel": "High Risk",
+      "riskScore": 75,
+      "confidence": "High",
+      "summary": "QR encodes a UPI payment request to 'scammer@ybl' for a 'KYC Refund'. The recipient ID and refund context are strong indicators of a social engineering trap.",
+      "signals": [
+        {
+          "id": "qr-upi-payment",
+          "category": "UPI Payment QR",
+          "title": "QR encodes a UPI payment request",
+          "detail": "Payee: scammer@ybl (KYC Refund) · Amount: ₹4999. Remember: scanning a QR code sends money—you never scan a QR to receive money.",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Recipient Identity",
+          "title": "Suspicious Payee Address",
+          "detail": "The UPI ID explicitly contains the word 'scammer'. (Evidence: \"scammer@ybl\")",
+          "evidence": "scammer@ybl",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Transaction Context",
+          "title": "Deceptive Refund Narrative",
+          "detail": "The payment note claims a 'KYC Refund' to justify transferring money. (Evidence: \"KYC%20Refund\")",
+          "evidence": "KYC%20Refund",
+          "severity": "danger",
+          "source": "ai_inference"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Financial Action",
+          "title": "Unexpected Payment Request",
+          "detail": "The QR triggers a direct payment of 4999 units instead of a verification action. (Evidence: \"am=4999\")",
+          "evidence": "am=4999",
+          "severity": "warning",
+          "source": "observed_evidence"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "Uses 'KYC' to mimic official banking procedures and lower guard.",
+          "quoteOrTrigger": "KYC%20Refund"
+        },
+        {
+          "tactic": "Urgency and Greed",
+          "basis": "inferred",
+          "explanation": "Frames the transaction as a 'Refund' to encourage quick, uncritical payment.",
+          "quoteOrTrigger": "KYC%20Refund"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Scan or Pay",
+          "description": "Never scan this QR or authorize the payment to 'scammer@ybl'.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official App",
+          "description": "Check your bank app directly for any legitimate refund notices; do not trust the QR.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report to Cybercrime",
+          "description": "If scanned or paid, immediately report to cybercrime.gov.in or call 1930.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Analysis based solely on decoded QR text; server-side recipient status not verified.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "d68a0d06-83ba-42e3-b54f-a5c3ab8abc9a",
+      "createdAt": "2026-11-30T15:10:23.723Z",
+      "contentType": "email",
+      "inputPreview": "From: Payroll Support <hr-benefits-update@gmail.com>\r\nSubject: Final Notice: Confirm Salary Account Within 2 Hours\r\n\r\nAll employees must ver",
+      "urlInspection": {
+        "normalizedUrl": "https://amaz0n-payroll-verify.top/auth",
+        "hostname": "amaz0n-payroll-verify.top",
+        "protocol": "https",
+        "isHttps": true,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "https://amaz0n-payroll-verify.top/auth"
+        ],
+        "heuristicFlags": [
+          "High-abuse top-level domain (.top)",
+          "Possible brand impersonation of Amazon",
+          "Action-lure keywords in URL: verify"
+        ],
+        "lookalikeTarget": "Amazon",
+        "limitationNote": "Redirect inspection could not complete because \"amaz0n-payroll-verify.top\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 92,
+      "confidence": "Moderate",
+      "summary": "Email uses free Gmail address for official payroll notice with urgent 2-hour deadline. Lookalike domain mimics Amazon using high-abuse .top TLD to steal credentials.",
+      "signals": [
+        {
+          "id": "url-https-note",
+          "category": "Transport Security",
+          "title": "HTTPS scheme present (encryption ≠ legitimacy)",
+          "detail": "The URL \"https://amaz0n-payroll-verify.top/auth\" uses \"https://\" for transport encryption. HTTPS alone does not verify whether a site is trustworthy.",
+          "evidence": "https://amaz0n-payroll-verify.top",
+          "severity": "info",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.top)",
+          "detail": "Hostname \"amaz0n-payroll-verify.top\" uses the \".top\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".top in amaz0n-payroll-verify.top",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-Amazon",
+          "category": "Brand Lookalike",
+          "title": "Possible Amazon lookalike domain",
+          "detail": "Hostname \"amaz0n-payroll-verify.top\" contains the brand keyword \"amaz0n\" referencing Amazon, but does not match official domains (amazon.com, amazon.in).",
+          "evidence": "amaz0n-payroll-verify.top (keyword: \"amaz0n\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"amaz0n-payroll-verify.top/auth\" contains keyword(s) \"verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "amaz0n-payroll-verify.top/auth (verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"Final Notice\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "Final Notice",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-free-email-hr",
+          "category": "Identity Mismatch",
+          "title": "Recruitment text uses free webmail address",
+          "detail": "Found personal webmail address \"hr-benefits-update@gmail.com\" in a recruitment/HR context instead of an official corporate domain.",
+          "evidence": "hr-benefits-update@gmail.com",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-email-free-brand-sender",
+          "category": "Sender Mismatch",
+          "title": "Official-sounding sender uses free webmail address",
+          "detail": "The email header \"From: Payroll Support <hr-benefits-update@gmail.com>\" pairs a corporate or support name with a public webmail address rather than an official organization domain.",
+          "evidence": "From: Payroll Support <hr-benefits-update@gmail.com>",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Sender Anomaly",
+          "title": "Free Webmail for Official Business",
+          "detail": "Payroll support sent from generic Gmail instead of corporate domain (Evidence: \"hr-benefits-update@gmail.com\")",
+          "evidence": "hr-benefits-update@gmail.com",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Domain Spoofing",
+          "title": "Lookalike Domain with Typosquatting",
+          "detail": "URL mimics Amazon brand with character substitution and suspicious TLD (Evidence: \"amaz0n-payroll-verify.top\")",
+          "evidence": "amaz0n-payroll-verify.top",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Urgency Manipulation",
+          "title": "Artificial Deadline Imposed",
+          "detail": "Threatens salary freeze within specific short timeframe (Evidence: \"Within 2 Hours\")",
+          "evidence": "Within 2 Hours",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"amaz0n-payroll-verify.top\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "https://amaz0n-payroll-verify.top/auth",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Fear of Financial Loss",
+          "basis": "observed",
+          "explanation": "Threatens immediate salary freeze to bypass rational thinking",
+          "quoteOrTrigger": "salary disbursement will be frozen"
+        },
+        {
+          "tactic": "Artificial Scarcity",
+          "basis": "observed",
+          "explanation": "Imposes tight deadline to force hasty action without verification",
+          "quoteOrTrigger": "before 5 PM today"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Click Link",
+          "description": "Avoid visiting the URL; it is likely a credential harvesting site.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official Channel",
+          "description": "Contact HR directly using known internal numbers or official email, not reply-to.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report Phishing Attempt",
+          "description": "Forward email to abuse@gmail.com and report to cybercrime.gov.in if in India.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"amaz0n-payroll-verify.top\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"amaz0n-payroll-verify.top\".",
+        "Redirect inspection could not complete because host did not resolve via DNS.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "763ed510-adaf-4129-ad16-602aa5f39a92",
+      "createdAt": "2026-11-30T15:10:00.641Z",
+      "contentType": "url",
+      "inputPreview": "http://127.0.0.1:8080/admin",
+      "urlInspection": {
+        "normalizedUrl": "http://127.0.0.1:8080/admin",
+        "hostname": "127.0.0.1",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://127.0.0.1:8080/admin"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "Raw IP address used instead of domain name",
+          "Deep subdomain nesting (4 domain labels)"
+        ],
+        "limitationNote": "Redirect inspection was skipped because \"127.0.0.1\" resolves to a private, loopback, or internal network address."
+      },
+      "riskLevel": "Medium Risk",
+      "riskScore": 54,
+      "confidence": "Low",
+      "summary": "URL uses unencrypted HTTP on a private loopback IP address. Direct IP access and lack of HTTPS indicate potential local testing or internal exposure.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://127.0.0.1:8080/admin\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://127.0.0.1:8080/admin",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-raw-ip",
+          "category": "Domain Anomaly",
+          "title": "Direct IP address host observed",
+          "detail": "The URL targets the raw IP address \"127.0.0.1\" instead of a named domain, a heuristic pattern frequently seen in unverified or suspicious links.",
+          "evidence": "127.0.0.1",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-deep-subdomains",
+          "category": "URL Structure",
+          "title": "Excessive subdomain depth",
+          "detail": "Hostname \"127.0.0.1\" contains 4 domain labels, a heuristic pattern sometimes used to place familiar words on the left of the actual root domain.",
+          "evidence": "127.0.0.1",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Network Security",
+          "title": "Unencrypted HTTP Protocol",
+          "detail": "Traffic is not encrypted, exposing data to interception. (Evidence: \"http://127.0.0.1:8080/admin\")",
+          "evidence": "http://127.0.0.1:8080/admin",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Host Identity",
+          "title": "Direct IP Address Usage",
+          "detail": "Domain name is absent; accessing via raw IP. (Evidence: \"127.0.0.1\")",
+          "evidence": "127.0.0.1",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Network Scope",
+          "title": "Private Loopback Address",
+          "detail": "Target resolves to local machine, not public internet. (Evidence: \"127.0.0.1\")",
+          "evidence": "127.0.0.1",
+          "severity": "info",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection was skipped because \"127.0.0.1\" resolves to a private, loopback, or internal network address.",
+          "evidence": "http://127.0.0.1:8080/admin",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [],
+      "safeNextSteps": [
+        {
+          "title": "Verify Local Intent",
+          "description": "Confirm if this URL is intended for local development only.",
+          "priority": "verify"
+        },
+        {
+          "title": "Avoid Public Sharing",
+          "description": "Do not share this link publicly as it targets a local interface.",
+          "priority": "immediate"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection was skipped because \"127.0.0.1\" resolves to a private, loopback, or internal network address.",
+        "Redirect inspection skipped due to private loopback address resolution.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "a689d003-f10c-4153-b9ef-e2facae7c506",
+      "createdAt": "2026-11-30T15:09:56.766Z",
+      "contentType": "url",
+      "inputPreview": "https://example.com",
+      "urlInspection": {
+        "normalizedUrl": "https://example.com/",
+        "hostname": "example.com",
+        "protocol": "https",
+        "isHttps": true,
+        "redirectsChecked": true,
+        "finalUrl": "https://example.com/",
+        "redirectChain": [
+          "https://example.com/"
+        ],
+        "heuristicFlags": [],
+        "limitationNote": "Only safe server-side HTTP HEAD redirect headers were checked; full webpage HTML, scripts, WHOIS registration age, and live threat-intelligence feeds were not inspected."
+      },
+      "riskLevel": "Low Risk",
+      "riskScore": 5,
+      "confidence": "Moderate",
+      "summary": "URL uses HTTPS but encryption does not guarantee legitimacy. No suspicious redirects or known malicious flags detected in the limited header check.",
+      "signals": [
+        {
+          "id": "url-https-note",
+          "category": "Transport Security",
+          "title": "HTTPS scheme present (encryption ≠ legitimacy)",
+          "detail": "The URL \"https://example.com/\" uses \"https://\" for transport encryption. HTTPS alone does not verify whether a site is trustworthy.",
+          "evidence": "https://example.com",
+          "severity": "info",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Encryption",
+          "title": "HTTPS Scheme Present",
+          "detail": "Site uses encrypted connection (Evidence: \"https://example.com/\")",
+          "evidence": "https://example.com/",
+          "severity": "info",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Redirects",
+          "title": "No Redirects Detected",
+          "detail": "Final URL matches input (Evidence: \"finalUrl\":\"https://example.com/\")",
+          "evidence": "finalUrl\":\"https://example.com/",
+          "severity": "info",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-webpage-body",
+          "category": "Unverified Webpage Content",
+          "title": "Live webpage body & domain reputation not inspected",
+          "detail": "Server-side inspection checked HTTP HEAD headers only (1 hop(s)) on \"example.com\". Live webpage HTML/scripts, WHOIS age, and external reputation feeds remain unverified.",
+          "evidence": "https://example.com/",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [],
+      "safeNextSteps": [
+        {
+          "title": "Verify Domain Ownership",
+          "description": "Ensure the domain name exactly matches the expected organization.",
+          "priority": "verify"
+        },
+        {
+          "title": "Check for Content Warnings",
+          "description": "Look for spelling errors or urgent requests if you visit the page.",
+          "priority": "verify"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Only safe server-side HTTP HEAD redirect headers were checked; full webpage HTML, scripts, WHOIS registration age, and live threat-intelligence feeds were not inspected.",
+        "Full webpage HTML, scripts, WHOIS data, and live threat feeds were not inspected.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "d9d8d8f1-7f01-4c79-bd19-d2f632bd49c9",
+      "createdAt": "2026-11-30T15:09:53.524Z",
+      "contentType": "message",
+      "inputPreview": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at h",
+      "urlInspection": {
+        "normalizedUrl": "http://sbi-kyc-verify-now.xyz/login",
+        "hostname": "sbi-kyc-verify-now.xyz",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://sbi-kyc-verify-now.xyz/login"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "High-abuse top-level domain (.xyz)",
+          "Possible brand impersonation of State Bank of India (SBI)",
+          "Action-lure keywords in URL: kyc, verify"
+        ],
+        "lookalikeTarget": "State Bank of India (SBI)",
+        "limitationNote": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 95,
+      "confidence": "Moderate",
+      "summary": "Message uses extreme urgency and account block threats to force immediate action. The link uses an unverified .xyz domain over HTTP, mimicking SBI but failing DNS resolution.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://sbi-kyc-verify-now.xyz/login\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.xyz)",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" uses the \".xyz\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-State Bank of India (SBI)",
+          "category": "Brand Lookalike",
+          "title": "Possible State Bank of India (SBI) lookalike domain",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" contains the brand keyword \"sbi\" referencing State Bank of India (SBI), but does not match official domains (sbi.co.in, onlinesbi.sbi).",
+          "evidence": "sbi-kyc-verify-now.xyz (keyword: \"sbi\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"sbi-kyc-verify-now.xyz/login\" contains keyword(s) \"kyc, verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "sbi-kyc-verify-now.xyz/login (kyc, verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-otp-pin",
+          "category": "Credential / Code Request",
+          "title": "Requests OTP, PIN, PAN, or verification code",
+          "detail": "The submitted text includes \"confirm OTP\". Legitimate banks and support teams do not ask users to submit OTPs, PINs, or CVVs via external links or chats.",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-kyc-threat",
+          "category": "Account Suspension Lure",
+          "title": "KYC expiry or account-block warning detected",
+          "detail": "Matched phrase \"KYC has expired\". Suspension or KYC-expiry warnings combined with external links are a common social-engineering pattern.",
+          "evidence": "KYC has expired",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"URGENT\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "URGENT",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "url_analysis",
+          "title": "Unverified Lookalike Domain",
+          "detail": "Domain mimics SBI but uses high-risk .xyz TLD and fails DNS. (Evidence: \"sbi-kyc-verify-now.xyz\")",
+          "evidence": "sbi-kyc-verify-now.xyz",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "content_analysis",
+          "title": "Artificial Deadline Threat",
+          "detail": "Threatens account blocking within 30 minutes to induce panic. (Evidence: \"blocked within 30 minutes\")",
+          "evidence": "blocked within 30 minutes",
+          "severity": "danger",
+          "source": "ai_inference"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "content_analysis",
+          "title": "Credential Harvesting Request",
+          "detail": "Explicitly requests OTP confirmation on an external unsecure link. (Evidence: \"confirm OTP\")",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Fear and Urgency",
+          "basis": "observed",
+          "explanation": "Creates panic by threatening immediate account loss.",
+          "quoteOrTrigger": "blocked within 30 minutes"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "Mimics official bank communication to lower guard.",
+          "quoteOrTrigger": "Dear SBI customer"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Click or Reply",
+          "description": "Ignore the message; the link is unsafe and the host is unreachable.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official App",
+          "description": "Check KYC status only inside the official YONO SBI app or visit a branch.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report to Cyber Crime",
+          "description": "If details were shared, call 1930 or report at cybercrime.gov.in immediately.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"sbi-kyc-verify-now.xyz\".",
+        "Final destination unverified as domain did not resolve via DNS.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "2345ad98-6578-4ef5-9297-15e45fec42d1",
+      "createdAt": "2026-11-30T15:09:53.487Z",
+      "contentType": "message",
+      "inputPreview": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at h",
+      "urlInspection": {
+        "normalizedUrl": "http://sbi-kyc-verify-now.xyz/login",
+        "hostname": "sbi-kyc-verify-now.xyz",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://sbi-kyc-verify-now.xyz/login"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "High-abuse top-level domain (.xyz)",
+          "Possible brand impersonation of State Bank of India (SBI)",
+          "Action-lure keywords in URL: kyc, verify"
+        ],
+        "lookalikeTarget": "State Bank of India (SBI)",
+        "limitationNote": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 95,
+      "confidence": "Moderate",
+      "summary": "Message uses extreme urgency and account block threats to force immediate action. The link uses an unverified .xyz domain over HTTP, mimicking SBI but failing DNS resolution.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://sbi-kyc-verify-now.xyz/login\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.xyz)",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" uses the \".xyz\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-State Bank of India (SBI)",
+          "category": "Brand Lookalike",
+          "title": "Possible State Bank of India (SBI) lookalike domain",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" contains the brand keyword \"sbi\" referencing State Bank of India (SBI), but does not match official domains (sbi.co.in, onlinesbi.sbi).",
+          "evidence": "sbi-kyc-verify-now.xyz (keyword: \"sbi\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"sbi-kyc-verify-now.xyz/login\" contains keyword(s) \"kyc, verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "sbi-kyc-verify-now.xyz/login (kyc, verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-otp-pin",
+          "category": "Credential / Code Request",
+          "title": "Requests OTP, PIN, PAN, or verification code",
+          "detail": "The submitted text includes \"confirm OTP\". Legitimate banks and support teams do not ask users to submit OTPs, PINs, or CVVs via external links or chats.",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-kyc-threat",
+          "category": "Account Suspension Lure",
+          "title": "KYC expiry or account-block warning detected",
+          "detail": "Matched phrase \"KYC has expired\". Suspension or KYC-expiry warnings combined with external links are a common social-engineering pattern.",
+          "evidence": "KYC has expired",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"URGENT\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "URGENT",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "url_analysis",
+          "title": "Unverified Lookalike Domain",
+          "detail": "Domain mimics SBI but uses high-risk .xyz TLD and fails DNS. (Evidence: \"sbi-kyc-verify-now.xyz\")",
+          "evidence": "sbi-kyc-verify-now.xyz",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "content_analysis",
+          "title": "Artificial Deadline Threat",
+          "detail": "Threatens account blocking within 30 minutes to induce panic. (Evidence: \"blocked within 30 minutes\")",
+          "evidence": "blocked within 30 minutes",
+          "severity": "danger",
+          "source": "ai_inference"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "content_analysis",
+          "title": "Credential Harvesting Request",
+          "detail": "Explicitly requests OTP confirmation on an external unsecure link. (Evidence: \"confirm OTP\")",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Fear and Urgency",
+          "basis": "observed",
+          "explanation": "Creates panic by threatening immediate account loss.",
+          "quoteOrTrigger": "blocked within 30 minutes"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "Mimics official bank communication to lower guard.",
+          "quoteOrTrigger": "Dear SBI customer"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Click or Reply",
+          "description": "Ignore the message; the link is unsafe and the host is unreachable.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official App",
+          "description": "Check KYC status only inside the official YONO SBI app or visit a branch.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report to Cyber Crime",
+          "description": "If details were shared, call 1930 or report at cybercrime.gov.in immediately.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"sbi-kyc-verify-now.xyz\".",
+        "Final destination unverified as domain did not resolve via DNS.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "01eff785-80ba-49b8-9a51-2644b8863601",
+      "createdAt": "2026-11-30T15:03:53.997Z",
+      "contentType": "url",
+      "inputPreview": "https://example.com",
+      "urlInspection": {
+        "normalizedUrl": "https://example.com/",
+        "hostname": "example.com",
+        "protocol": "https",
+        "isHttps": true,
+        "redirectsChecked": true,
+        "finalUrl": "https://example.com/",
+        "redirectChain": [
+          "https://example.com/"
+        ],
+        "heuristicFlags": [],
+        "limitationNote": "Only safe server-side HTTP HEAD redirect headers were checked; full webpage HTML, scripts, WHOIS registration age, and live threat-intelligence feeds were not inspected."
+      },
+      "riskLevel": "Low Risk",
+      "riskScore": 5,
+      "confidence": "Moderate",
+      "summary": "URL uses HTTPS but lacks malicious indicators in provided data. No suspicious redirects, content, or known threat flags detected.",
+      "signals": [
+        {
+          "id": "url-https-note",
+          "category": "Transport Security",
+          "title": "HTTPS scheme present (encryption ≠ legitimacy)",
+          "detail": "The URL \"https://example.com/\" uses \"https://\" for transport encryption. HTTPS alone does not verify whether a site is trustworthy.",
+          "evidence": "https://example.com",
+          "severity": "info",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-webpage-body",
+          "category": "Unverified Webpage Content",
+          "title": "Live webpage body & domain reputation not inspected",
+          "detail": "Server-side inspection checked HTTP HEAD headers only (1 hop(s)) on \"example.com\". Live webpage HTML/scripts, WHOIS age, and external reputation feeds remain unverified.",
+          "evidence": "https://example.com/",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [],
+      "safeNextSteps": [
+        {
+          "title": "Verify Domain Intent",
+          "description": "Ensure the domain name matches the expected organization exactly.",
+          "priority": "verify"
+        },
+        {
+          "title": "Monitor for Changes",
+          "description": "Re-scan if the URL redirects to a different domain or requests input.",
+          "priority": "verify"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Only safe server-side HTTP HEAD redirect headers were checked; full webpage HTML, scripts, WHOIS registration age, and live threat-intelligence feeds were not inspected.",
+        "Full webpage HTML, scripts, WHOIS data, and live threat feeds were not inspected.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "553dcb0d-d81d-477f-9163-88ec1b0d02ba",
+      "createdAt": "2026-11-30T15:03:51.225Z",
+      "contentType": "message",
+      "inputPreview": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at h",
+      "extractedText": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at http://sbi-kyc-verify-now.xyz/login and confirm OTP sent to your number.",
+      "urlInspection": {
+        "normalizedUrl": "http://sbi-kyc-verify-now.xyz/login",
+        "hostname": "sbi-kyc-verify-now.xyz",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://sbi-kyc-verify-now.xyz/login"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "High-abuse top-level domain (.xyz)",
+          "Possible brand impersonation of State Bank of India (SBI)",
+          "Action-lure keywords in URL: kyc, verify"
+        ],
+        "lookalikeTarget": "State Bank of India (SBI)",
+        "limitationNote": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 95,
+      "confidence": "Moderate",
+      "summary": "Message uses urgent account block threats and unencrypted .xyz domain mimicking SBI. Requests PAN and OTP confirmation, indicating high-probability credential harvesting attempt.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://sbi-kyc-verify-now.xyz/login\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.xyz)",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" uses the \".xyz\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-State Bank of India (SBI)",
+          "category": "Brand Lookalike",
+          "title": "Possible State Bank of India (SBI) lookalike domain",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" contains the brand keyword \"sbi\" referencing State Bank of India (SBI), but does not match official domains (sbi.co.in, onlinesbi.sbi).",
+          "evidence": "sbi-kyc-verify-now.xyz (keyword: \"sbi\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"sbi-kyc-verify-now.xyz/login\" contains keyword(s) \"kyc, verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "sbi-kyc-verify-now.xyz/login (kyc, verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-otp-pin",
+          "category": "Credential / Code Request",
+          "title": "Requests OTP, PIN, PAN, or verification code",
+          "detail": "The submitted text includes \"confirm OTP\". Legitimate banks and support teams do not ask users to submit OTPs, PINs, or CVVs via external links or chats.",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-kyc-threat",
+          "category": "Account Suspension Lure",
+          "title": "KYC expiry or account-block warning detected",
+          "detail": "Matched phrase \"KYC has expired\". Suspension or KYC-expiry warnings combined with external links are a common social-engineering pattern.",
+          "evidence": "KYC has expired",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"URGENT\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "URGENT",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Domain Analysis",
+          "title": "Suspicious Top-Level Domain",
+          "detail": "Use of high-abuse .xyz TLD instead of official bank domain. (Evidence: \"sbi-kyc-verify-now.xyz\")",
+          "evidence": "sbi-kyc-verify-now.xyz",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Content Analysis",
+          "title": "Unencrypted Protocol",
+          "detail": "Link uses HTTP instead of secure HTTPS for sensitive data. (Evidence: \"http://sbi-kyc-verify-now.xyz/login\")",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Social Engineering",
+          "title": "Artificial Urgency",
+          "detail": "Threatens immediate account blocking to force hasty action. (Evidence: \"blocked within 30 minutes\")",
+          "evidence": "blocked within 30 minutes",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Fear and Urgency",
+          "basis": "observed",
+          "explanation": "Creates panic by threatening immediate financial loss.",
+          "quoteOrTrigger": "blocked within 30 minutes"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "Mimics official bank communication to lower guard.",
+          "quoteOrTrigger": "Dear SBI customer"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Click Link",
+          "description": "Ignore the URL and do not enter any personal details.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official App",
+          "description": "Check KYC status directly in the official YONO SBI app.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report Incident",
+          "description": "Report to cybercrime.gov.in or call 1930 if details were shared.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"sbi-kyc-verify-now.xyz\".",
+        "Final destination unverified as host did not resolve via DNS during inspection.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "9a809331-3a71-48c9-a7e8-29c361e259c7",
+      "createdAt": "2026-11-30T15:03:15.118Z",
+      "contentType": "message",
+      "inputPreview": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at h",
+      "extractedText": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at http://sbi-kyc-verify-now.xyz/login and confirm OTP sent to your number.",
+      "urlInspection": {
+        "normalizedUrl": "http://sbi-kyc-verify-now.xyz/login",
+        "hostname": "sbi-kyc-verify-now.xyz",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://sbi-kyc-verify-now.xyz/login"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "High-abuse top-level domain (.xyz)",
+          "Possible brand impersonation of State Bank of India (SBI)",
+          "Action-lure keywords in URL: kyc, verify"
+        ],
+        "lookalikeTarget": "State Bank of India (SBI)",
+        "limitationNote": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 95,
+      "confidence": "Moderate",
+      "summary": "Message uses urgent account-block threats and unencrypted HTTP link on suspicious .xyz domain. Requests OTP and PAN update, matching known phishing patterns.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://sbi-kyc-verify-now.xyz/login\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.xyz)",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" uses the \".xyz\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-State Bank of India (SBI)",
+          "category": "Brand Lookalike",
+          "title": "Possible State Bank of India (SBI) lookalike domain",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" contains the brand keyword \"sbi\" referencing State Bank of India (SBI), but does not match official domains (sbi.co.in, onlinesbi.sbi).",
+          "evidence": "sbi-kyc-verify-now.xyz (keyword: \"sbi\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"sbi-kyc-verify-now.xyz/login\" contains keyword(s) \"kyc, verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "sbi-kyc-verify-now.xyz/login (kyc, verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-otp-pin",
+          "category": "Credential / Code Request",
+          "title": "Requests OTP, PIN, PAN, or verification code",
+          "detail": "The submitted text includes \"confirm OTP\". Legitimate banks and support teams do not ask users to submit OTPs, PINs, or CVVs via external links or chats.",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-kyc-threat",
+          "category": "Account Suspension Lure",
+          "title": "KYC expiry or account-block warning detected",
+          "detail": "Matched phrase \"KYC has expired\". Suspension or KYC-expiry warnings combined with external links are a common social-engineering pattern.",
+          "evidence": "KYC has expired",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"URGENT\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "URGENT",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "URL Analysis",
+          "title": "Unencrypted HTTP Protocol",
+          "detail": "Link uses insecure HTTP instead of HTTPS (Evidence: \"http://sbi-kyc-verify-now.xyz/login\")",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Domain Reputation",
+          "title": "Suspicious TLD Usage",
+          "detail": "High-abuse top-level domain detected (Evidence: \".xyz in sbi-kyc-verify-now.xyz\")",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Content Analysis",
+          "title": "OTP and PAN Request",
+          "detail": "Explicit request for sensitive verification data (Evidence: \"confirm OTP sent to your number\")",
+          "evidence": "confirm OTP sent to your number",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Urgency and Fear",
+          "basis": "observed",
+          "explanation": "Creates panic with immediate account block threat",
+          "quoteOrTrigger": "blocked within 30 minutes"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "Mimics official bank communication to lower guard",
+          "quoteOrTrigger": "Dear SBI customer"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Click Link",
+          "description": "Ignore the URL and do not enter any details",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official App",
+          "description": "Check KYC status only on the official YONO SBI app",
+          "priority": "verify"
+        },
+        {
+          "title": "Report Incident",
+          "description": "Report to cybercrime.gov.in or call 1930 if details were shared",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"sbi-kyc-verify-now.xyz\".",
+        "Redirect inspection could not complete because host was unreachable",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "017f4976-3b74-454f-a6b3-8886a8794053",
+      "createdAt": "2026-11-30T15:02:57.290Z",
+      "contentType": "message",
+      "inputPreview": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at h",
+      "extractedText": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at http://sbi-kyc-verify-now.xyz/login and confirm OTP sent to your number.",
+      "urlInspection": {
+        "normalizedUrl": "http://sbi-kyc-verify-now.xyz/login",
+        "hostname": "sbi-kyc-verify-now.xyz",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://sbi-kyc-verify-now.xyz/login"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "High-abuse top-level domain (.xyz)",
+          "Possible brand impersonation of State Bank of India (SBI)",
+          "Action-lure keywords in URL: kyc, verify"
+        ],
+        "lookalikeTarget": "State Bank of India (SBI)",
+        "limitationNote": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 95,
+      "confidence": "Moderate",
+      "summary": "Message uses extreme urgency and account block threats to force immediate action on a non-HTTPS .xyz domain. The URL mimics SBI but lacks official verification, and requests sensitive OTP/PAN data.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://sbi-kyc-verify-now.xyz/login\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.xyz)",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" uses the \".xyz\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-State Bank of India (SBI)",
+          "category": "Brand Lookalike",
+          "title": "Possible State Bank of India (SBI) lookalike domain",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" contains the brand keyword \"sbi\" referencing State Bank of India (SBI), but does not match official domains (sbi.co.in, onlinesbi.sbi).",
+          "evidence": "sbi-kyc-verify-now.xyz (keyword: \"sbi\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"sbi-kyc-verify-now.xyz/login\" contains keyword(s) \"kyc, verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "sbi-kyc-verify-now.xyz/login (kyc, verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-otp-pin",
+          "category": "Credential / Code Request",
+          "title": "Requests OTP, PIN, PAN, or verification code",
+          "detail": "The submitted text includes \"confirm OTP\". Legitimate banks and support teams do not ask users to submit OTPs, PINs, or CVVs via external links or chats.",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-kyc-threat",
+          "category": "Account Suspension Lure",
+          "title": "KYC expiry or account-block warning detected",
+          "detail": "Matched phrase \"KYC has expired\". Suspension or KYC-expiry warnings combined with external links are a common social-engineering pattern.",
+          "evidence": "KYC has expired",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"URGENT\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "URGENT",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Domain Spoofing",
+          "title": "Unofficial TLD and Protocol",
+          "detail": "Use of .xyz domain and HTTP instead of official HTTPS. (Evidence: \"http://sbi-kyc-verify-now.xyz\")",
+          "evidence": "http://sbi-kyc-verify-now.xyz",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Social Engineering",
+          "title": "Artificial Deadline Threat",
+          "detail": "Threatens account blocking within 30 minutes to induce panic. (Evidence: \"blocked within 30 minutes\")",
+          "evidence": "blocked within 30 minutes",
+          "severity": "danger",
+          "source": "ai_inference"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Data Harvesting",
+          "title": "Sensitive Data Request",
+          "detail": "Explicitly asks for PAN and OTP confirmation. (Evidence: \"Update PAN immediately... confirm OTP\")",
+          "evidence": "Update PAN immediately... confirm OTP",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Urgency and Fear",
+          "basis": "observed",
+          "explanation": "Creates panic by threatening immediate account loss.",
+          "quoteOrTrigger": "URGENT... blocked within 30 minutes"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "Mimics official bank communication to lower guard.",
+          "quoteOrTrigger": "Dear SBI customer"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Verify via Official App",
+          "description": "Open the official YONO SBI app directly to check KYC status; do not click links.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Report to Cyber Crime",
+          "description": "If details were shared, report immediately at cybercrime.gov.in or call 1930.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Block and Delete",
+          "description": "Do not reply; block the sender and delete the message.",
+          "priority": "verify"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"sbi-kyc-verify-now.xyz\".",
+        "Final destination unverified as host did not resolve via DNS during inspection.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "19758c41-74f2-42f8-99f2-7920a9a0b927",
+      "createdAt": "2026-11-30T15:02:07.640Z",
+      "contentType": "message",
+      "inputPreview": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at h",
+      "extractedText": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at http://sbi-kyc-verify-now.xyz/login and confirm OTP sent to your number.",
+      "urlInspection": {
+        "normalizedUrl": "http://sbi-kyc-verify-now.xyz/login",
+        "hostname": "sbi-kyc-verify-now.xyz",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://sbi-kyc-verify-now.xyz/login"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "High-abuse top-level domain (.xyz)",
+          "Possible brand impersonation of State Bank of India (SBI)",
+          "Action-lure keywords in URL: kyc, verify"
+        ],
+        "lookalikeTarget": "State Bank of India (SBI)",
+        "limitationNote": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 95,
+      "confidence": "Moderate",
+      "summary": "The message exhibits critical phishing indicators including a non-HTTPS link on a high-abuse .xyz domain impersonating State Bank of India, combined with explicit threats of account blocking within 30 minutes. The request to 'confirm OTP' on an unverified external site is a direct attempt to harvest authentication credentials.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://sbi-kyc-verify-now.xyz/login\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.xyz)",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" uses the \".xyz\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-State Bank of India (SBI)",
+          "category": "Brand Lookalike",
+          "title": "Possible State Bank of India (SBI) lookalike domain",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" contains the brand keyword \"sbi\" referencing State Bank of India (SBI), but does not match official domains (sbi.co.in, onlinesbi.sbi).",
+          "evidence": "sbi-kyc-verify-now.xyz (keyword: \"sbi\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"sbi-kyc-verify-now.xyz/login\" contains keyword(s) \"kyc, verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "sbi-kyc-verify-now.xyz/login (kyc, verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-otp-pin",
+          "category": "Credential / Code Request",
+          "title": "Requests OTP, PIN, PAN, or verification code",
+          "detail": "The submitted text includes \"confirm OTP\". Legitimate banks and support teams do not ask users to submit OTPs, PINs, or CVVs via external links or chats.",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-kyc-threat",
+          "category": "Account Suspension Lure",
+          "title": "KYC expiry or account-block warning detected",
+          "detail": "Matched phrase \"KYC has expired\". Suspension or KYC-expiry warnings combined with external links are a common social-engineering pattern.",
+          "evidence": "KYC has expired",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"URGENT\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "URGENT",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "URL Analysis",
+          "title": "Unencrypted HTTP link on suspicious domain",
+          "detail": "The provided URL uses unencrypted HTTP instead of HTTPS and resides on a .xyz top-level domain, which is frequently associated with abuse. (Evidence: \"http://sbi-kyc-verify-now.xyz/login\")",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Brand Impersonation",
+          "title": "Fraudulent use of bank branding",
+          "detail": "The domain name incorrectly combines the bank's acronym with action keywords to mimic an official portal. (Evidence: \"sbi-kyc-verify-now.xyz\")",
+          "evidence": "sbi-kyc-verify-now.xyz",
+          "severity": "danger",
+          "source": "ai_inference"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Social Engineering",
+          "title": "Explicit request for OTP and artificial deadline",
+          "detail": "The text demands immediate action under threat of account closure and explicitly asks the user to confirm a One-Time Password. (Evidence: \"confirm OTP sent to your number\")",
+          "evidence": "confirm OTP sent to your number",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Urgency and Fear",
+          "basis": "observed",
+          "explanation": "The message creates panic by imposing an unrealistic 30-minute deadline to prevent rational verification.",
+          "quoteOrTrigger": "Your bank account will be blocked within 30 minutes"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "The sender falsely claims to be the official bank to lower the recipient's guard.",
+          "quoteOrTrigger": "Dear SBI customer"
+        },
+        {
+          "tactic": "Credential Harvesting",
+          "basis": "observed",
+          "explanation": "The instruction to 'confirm OTP' is a direct mechanism to steal account access codes.",
+          "quoteOrTrigger": "confirm OTP"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Click or Reply",
+          "description": "Ignore the link and do not share any OTP, PIN, or PAN details, as legitimate banks never ask for these via SMS links.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official Channels",
+          "description": "Open the official YONO SBI app directly or visit https://www.onlinesbi.com to check your KYC status independently.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report the Incident",
+          "description": "If you interacted with the link or shared details, immediately contact your bank and report the fraud at cybercrime.gov.in or call 1930.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"sbi-kyc-verify-now.xyz\".",
+        "Redirect inspection could not complete because the host did not resolve via DNS; final destination content is unverified.",
+        "Analysis relies solely on the provided text and URL metadata without live browsing of the target site.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "57aa58d7-f91b-4c27-bda2-c9da1e1da616",
+      "createdAt": "2026-11-30T14:59:07.466Z",
+      "contentType": "message",
+      "inputPreview": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at h",
+      "extractedText": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at http://sbi-kyc-verify-now.xyz/login and confirm OTP sent to your number.",
+      "urlInspection": {
+        "normalizedUrl": "http://sbi-kyc-verify-now.xyz/login",
+        "hostname": "sbi-kyc-verify-now.xyz",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://sbi-kyc-verify-now.xyz/login"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "High-abuse top-level domain (.xyz)",
+          "Possible brand impersonation of State Bank of India (SBI)",
+          "Action-lure keywords in URL: kyc, verify"
+        ],
+        "lookalikeTarget": "State Bank of India (SBI)",
+        "limitationNote": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 95,
+      "confidence": "Moderate",
+      "summary": "The message exhibits strong indicators of a phishing attempt, including an unencrypted HTTP link to a suspicious .xyz domain impersonating State Bank of India. It uses high-pressure tactics like immediate account blocking and explicitly requests sensitive OTP confirmation, which legitimate banks never do via unsolicited links.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://sbi-kyc-verify-now.xyz/login\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.xyz)",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" uses the \".xyz\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-State Bank of India (SBI)",
+          "category": "Brand Lookalike",
+          "title": "Possible State Bank of India (SBI) lookalike domain",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" contains the brand keyword \"sbi\" referencing State Bank of India (SBI), but does not match official domains (sbi.co.in, onlinesbi.sbi).",
+          "evidence": "sbi-kyc-verify-now.xyz (keyword: \"sbi\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"sbi-kyc-verify-now.xyz/login\" contains keyword(s) \"kyc, verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "sbi-kyc-verify-now.xyz/login (kyc, verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-otp-pin",
+          "category": "Credential / Code Request",
+          "title": "Requests OTP, PIN, PAN, or verification code",
+          "detail": "The submitted text includes \"confirm OTP\". Legitimate banks and support teams do not ask users to submit OTPs, PINs, or CVVs via external links or chats.",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-kyc-threat",
+          "category": "Account Suspension Lure",
+          "title": "KYC expiry or account-block warning detected",
+          "detail": "Matched phrase \"KYC has expired\". Suspension or KYC-expiry warnings combined with external links are a common social-engineering pattern.",
+          "evidence": "KYC has expired",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"URGENT\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "URGENT",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Brand Impersonation",
+          "title": "Suspicious domain mimicking SBI",
+          "detail": "The URL uses the brand name 'sbi' within a non-official .xyz domain rather than the official sbi.co.in. (Evidence: \"sbi-kyc-verify-now.xyz\")",
+          "evidence": "sbi-kyc-verify-now.xyz",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP connection",
+          "detail": "The link uses the insecure HTTP protocol instead of HTTPS, exposing data to interception. (Evidence: \"http://sbi-kyc-verify-now.xyz/login\")",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Credential Harvesting",
+          "title": "Explicit request for OTP",
+          "detail": "The text instructs the user to confirm an OTP, a primary method for stealing account access. (Evidence: \"confirm OTP\")",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-4",
+          "category": "Urgency & Fear",
+          "title": "Threat of immediate account suspension",
+          "detail": "The message creates artificial urgency by claiming the account will be blocked within a specific short timeframe. (Evidence: \"blocked within 30 minutes\")",
+          "evidence": "blocked within 30 minutes",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Artificial Urgency",
+          "basis": "observed",
+          "explanation": "Forces hasty decision-making by imposing a severe deadline to bypass critical thinking.",
+          "quoteOrTrigger": "URGENT... blocked within 30 minutes"
+        },
+        {
+          "tactic": "Fear of Loss",
+          "basis": "observed",
+          "explanation": "Threatens the loss of essential banking services to provoke an emotional response.",
+          "quoteOrTrigger": "Your bank account will be blocked"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "Mimics official bank communication style to establish false trust.",
+          "quoteOrTrigger": "Dear SBI customer"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Click or Reply",
+          "description": "Immediately delete the message. Do not click the link or enter any details like PAN or OTP.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official Channels",
+          "description": "If concerned about KYC status, log in directly to the official YONO SBI app or visit a local branch. Do not use links from SMS.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report the Phishing Attempt",
+          "description": "Forward the message to 7726 (SPAM) or report it at cybercrime.gov.in / call 1930 if you have already shared any details.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"sbi-kyc-verify-now.xyz\".",
+        "Redirect inspection could not complete because the host 'sbi-kyc-verify-now.xyz' did not resolve via DNS; the final landing page content was not visually inspected.",
+        "Analysis is based solely on the provided text and URL structure; no live interaction with the site was performed.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "3102970d-de71-4bd0-89d9-4fbf660727a6",
+      "createdAt": "2026-11-30T14:57:50.752Z",
+      "contentType": "message",
+      "inputPreview": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at h",
+      "extractedText": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at http://sbi-kyc-verify-now.xyz/login and confirm OTP sent to your number.",
+      "urlInspection": {
+        "normalizedUrl": "http://sbi-kyc-verify-now.xyz/login",
+        "hostname": "sbi-kyc-verify-now.xyz",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://sbi-kyc-verify-now.xyz/login"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "High-abuse top-level domain (.xyz)",
+          "Possible brand impersonation of State Bank of India (SBI)",
+          "Action-lure keywords in URL: kyc, verify"
+        ],
+        "lookalikeTarget": "State Bank of India (SBI)",
+        "limitationNote": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 95,
+      "confidence": "Moderate",
+      "summary": "The message exhibits multiple high-severity indicators of a phishing attempt, including an unencrypted HTTP link to a suspicious .xyz domain impersonating State Bank of India. It uses artificial urgency ('30 minutes') and explicitly requests sensitive actions like updating PAN and confirming an OTP, which legitimate banks do not do via direct links in unsolicited messages. The domain failed to resolve during inspection, suggesting it may be a newly created or transient malicious site.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://sbi-kyc-verify-now.xyz/login\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.xyz)",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" uses the \".xyz\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-State Bank of India (SBI)",
+          "category": "Brand Lookalike",
+          "title": "Possible State Bank of India (SBI) lookalike domain",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" contains the brand keyword \"sbi\" referencing State Bank of India (SBI), but does not match official domains (sbi.co.in, onlinesbi.sbi).",
+          "evidence": "sbi-kyc-verify-now.xyz (keyword: \"sbi\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"sbi-kyc-verify-now.xyz/login\" contains keyword(s) \"kyc, verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "sbi-kyc-verify-now.xyz/login (kyc, verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-otp-pin",
+          "category": "Credential / Code Request",
+          "title": "Requests OTP, PIN, PAN, or verification code",
+          "detail": "The submitted text includes \"confirm OTP\". Legitimate banks and support teams do not ask users to submit OTPs, PINs, or CVVs via external links or chats.",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-kyc-threat",
+          "category": "Account Suspension Lure",
+          "title": "KYC expiry or account-block warning detected",
+          "detail": "Matched phrase \"KYC has expired\". Suspension or KYC-expiry warnings combined with external links are a common social-engineering pattern.",
+          "evidence": "KYC has expired",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"URGENT\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "URGENT",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Brand Impersonation",
+          "title": "Unauthorized use of bank branding in domain",
+          "detail": "The domain 'sbi-kyc-verify-now.xyz' attempts to mimic the official State Bank of India using the 'sbi' keyword in a non-official TLD.",
+          "evidence": "sbi-kyc-verify-now.xyz",
+          "severity": "danger",
+          "source": "ai_inference"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP connection",
+          "detail": "The provided link uses the unsecure HTTP protocol instead of HTTPS, exposing data to interception. (Evidence: \"http://sbi-kyc-verify-now.xyz/login\")",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Social Engineering",
+          "title": "Artificial deadline and account threat",
+          "detail": "The message creates panic by claiming the account will be blocked within a very short timeframe. (Evidence: \"Your bank account will be blocked within 30 minutes\")",
+          "evidence": "Your bank account will be blocked within 30 minutes",
+          "severity": "danger",
+          "source": "ai_inference"
+        },
+        {
+          "id": "ai-sig-4",
+          "category": "Data Harvesting",
+          "title": "Explicit request for OTP and PAN",
+          "detail": "The text instructs the user to update PAN and confirm an OTP, a classic method for stealing credentials and bypassing 2FA. (Evidence: \"Update PAN immediately ... and confirm OTP\")",
+          "evidence": "Update PAN immediately ... and confirm OTP",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Urgency and Fear",
+          "basis": "observed",
+          "explanation": "Uses immediate threats of account suspension to bypass rational thinking and force quick action.",
+          "quoteOrTrigger": "URGENT ... blocked within 30 minutes"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "Mimics official bank communication style and branding to establish false trust.",
+          "quoteOrTrigger": "Dear SBI customer"
+        },
+        {
+          "tactic": "Call to Action",
+          "basis": "observed",
+          "explanation": "Directs the user to a specific external link to perform a sensitive action immediately.",
+          "quoteOrTrigger": "Update PAN immediately at http://sbi-kyc-verify-now.xyz/login"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Click or Reply",
+          "description": "Do not click the link, enter any details, or reply to the message. Legitimate banks never ask for OTPs or PAN updates via SMS links.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official Channels",
+          "description": "If concerned about KYC status, log in directly to the official YONO SBI app or visit a local branch. Do not use the link provided in the message.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report the Incident",
+          "description": "Forward the message to SBI's official fraud reporting channel and report it to the National Cyber Crime Reporting Portal (cybercrime.gov.in) or call 1930 in India.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"sbi-kyc-verify-now.xyz\".",
+        "Redirect inspection could not complete because the host 'sbi-kyc-verify-now.xyz' did not resolve via DNS; the final landing page content was not visually inspected.",
+        "Analysis is based solely on the provided text and URL structure; no live interaction with the site was performed.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
+      "id": "45d8ecb2-8a02-498e-a148-db93010c0d93",
+      "createdAt": "2026-11-30T14:57:30.095Z",
+      "contentType": "message",
+      "inputPreview": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at h",
+      "extractedText": "URGENT: Dear SBI customer, your YONO KYC has expired today. Your bank account will be blocked within 30 minutes. Update PAN immediately at http://sbi-kyc-verify-now.xyz/login and confirm OTP sent to your number.",
+      "urlInspection": {
+        "normalizedUrl": "http://sbi-kyc-verify-now.xyz/login",
+        "hostname": "sbi-kyc-verify-now.xyz",
+        "protocol": "http",
+        "isHttps": false,
+        "redirectsChecked": false,
+        "redirectChain": [
+          "http://sbi-kyc-verify-now.xyz/login"
+        ],
+        "heuristicFlags": [
+          "Uses unencrypted HTTP instead of HTTPS",
+          "High-abuse top-level domain (.xyz)",
+          "Possible brand impersonation of State Bank of India (SBI)",
+          "Action-lure keywords in URL: kyc, verify"
+        ],
+        "lookalikeTarget": "State Bank of India (SBI)",
+        "limitationNote": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified."
+      },
+      "riskLevel": "Critical Risk",
+      "riskScore": 95,
+      "confidence": "Moderate",
+      "summary": "The message exhibits strong indicators of a phishing attempt, including an unencrypted HTTP link to a suspicious .xyz domain impersonating State Bank of India. It uses high-pressure tactics like immediate account suspension threats and explicitly requests sensitive OTP confirmation, which legitimate banks never do via direct links.",
+      "signals": [
+        {
+          "id": "url-no-https",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP link observed",
+          "detail": "The submitted URL \"http://sbi-kyc-verify-now.xyz/login\" uses the unencrypted \"http://\" scheme rather than \"https://\", meaning traffic is not encrypted in transit.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "url-suspicious-tld",
+          "category": "Domain Pattern",
+          "title": "High-abuse top-level domain (.xyz)",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" uses the \".xyz\" top-level domain, which appears disproportionately in disposable scam campaigns (pattern heuristic, not proof of fraud).",
+          "evidence": ".xyz in sbi-kyc-verify-now.xyz",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-brand-lookalike-State Bank of India (SBI)",
+          "category": "Brand Lookalike",
+          "title": "Possible State Bank of India (SBI) lookalike domain",
+          "detail": "Hostname \"sbi-kyc-verify-now.xyz\" contains the brand keyword \"sbi\" referencing State Bank of India (SBI), but does not match official domains (sbi.co.in, onlinesbi.sbi).",
+          "evidence": "sbi-kyc-verify-now.xyz (keyword: \"sbi\")",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "url-lure-keywords",
+          "category": "URL Keyword Pattern",
+          "title": "Action or verification keywords in URL",
+          "detail": "The URL \"sbi-kyc-verify-now.xyz/login\" contains keyword(s) \"kyc, verify\". Alone this does not prove intent, though deceptive links often use verification or urgency terms.",
+          "evidence": "sbi-kyc-verify-now.xyz/login (kyc, verify)",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-otp-pin",
+          "category": "Credential / Code Request",
+          "title": "Requests OTP, PIN, PAN, or verification code",
+          "detail": "The submitted text includes \"confirm OTP\". Legitimate banks and support teams do not ask users to submit OTPs, PINs, or CVVs via external links or chats.",
+          "evidence": "confirm OTP",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-kyc-threat",
+          "category": "Account Suspension Lure",
+          "title": "KYC expiry or account-block warning detected",
+          "detail": "Matched phrase \"KYC has expired\". Suspension or KYC-expiry warnings combined with external links are a common social-engineering pattern.",
+          "evidence": "KYC has expired",
+          "severity": "danger",
+          "source": "deterministic"
+        },
+        {
+          "id": "heur-urgency",
+          "category": "Urgency Pressure",
+          "title": "Artificial deadline or high-urgency phrasing",
+          "detail": "Matched urgency phrase \"URGENT\", which pressures the recipient to act before checking through official channels.",
+          "evidence": "URGENT",
+          "severity": "warning",
+          "source": "deterministic"
+        },
+        {
+          "id": "ai-sig-1",
+          "category": "Brand Impersonation",
+          "title": "Suspicious domain mimicking SBI",
+          "detail": "The URL uses the brand name 'sbi' combined with action keywords in a non-official top-level domain. (Evidence: \"sbi-kyc-verify-now.xyz\")",
+          "evidence": "sbi-kyc-verify-now.xyz",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-2",
+          "category": "Transport Security",
+          "title": "Unencrypted HTTP connection",
+          "detail": "The link uses the insecure HTTP protocol instead of HTTPS, exposing data to interception. (Evidence: \"http://sbi-kyc-verify-now.xyz/login\")",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "warning",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "ai-sig-3",
+          "category": "Social Engineering",
+          "title": "Artificial urgency and threat",
+          "detail": "The message creates panic by claiming the account will be blocked within a very short timeframe. (Evidence: \"Your bank account will be blocked within 30 minutes\")",
+          "evidence": "Your bank account will be blocked within 30 minutes",
+          "severity": "danger",
+          "source": "ai_inference"
+        },
+        {
+          "id": "ai-sig-4",
+          "category": "Data Harvesting",
+          "title": "Explicit request for OTP",
+          "detail": "The text instructs the user to confirm an OTP, a tactic used to bypass two-factor authentication. (Evidence: \"confirm OTP sent to your number\")",
+          "evidence": "confirm OTP sent to your number",
+          "severity": "danger",
+          "source": "observed_evidence"
+        },
+        {
+          "id": "unverified-url-redirects",
+          "category": "Unverified Target",
+          "title": "Live link reachability and redirects unverified",
+          "detail": "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+          "evidence": "http://sbi-kyc-verify-now.xyz/login",
+          "severity": "info",
+          "source": "unverified"
+        },
+        {
+          "id": "unverified-sender-identity",
+          "category": "Unverified Sender",
+          "title": "Sender identity & carrier/mail headers unverified",
+          "detail": "Phone carrier ownership, sender reputation, and email SPF/DKIM authentication could not be verified from pasted text alone.",
+          "severity": "info",
+          "source": "unverified"
+        }
+      ],
+      "psychologicalTactics": [
+        {
+          "tactic": "Fear and Urgency",
+          "basis": "observed",
+          "explanation": "Creates immediate panic to bypass rational thinking by threatening account loss.",
+          "quoteOrTrigger": "URGENT... blocked within 30 minutes"
+        },
+        {
+          "tactic": "Authority Impersonation",
+          "basis": "observed",
+          "explanation": "Mimics official bank communication to establish false trust.",
+          "quoteOrTrigger": "Dear SBI customer"
+        },
+        {
+          "tactic": "Call to Action",
+          "basis": "observed",
+          "explanation": "Directs user to a specific external link to perform a sensitive action immediately.",
+          "quoteOrTrigger": "Update PAN immediately at http://sbi-kyc-verify-now.xyz/login"
+        }
+      ],
+      "safeNextSteps": [
+        {
+          "title": "Do Not Click or Reply",
+          "description": "Do not click the link, enter any details, or reply to the message. Legitimate banks never ask for OTPs or PAN updates via SMS links.",
+          "priority": "immediate"
+        },
+        {
+          "title": "Verify via Official Channels",
+          "description": "If concerned about KYC status, log in directly to the official YONO SBI app or visit a local branch. Do not use the provided link.",
+          "priority": "verify"
+        },
+        {
+          "title": "Report the Incident",
+          "description": "Forward the message to SBI's official fraud reporting channel and report to cybercrime.gov.in or call 1930 if you have already shared any details.",
+          "priority": "report"
+        }
+      ],
+      "safeReplySuggestions": [],
+      "limitations": [
+        "Redirect inspection could not complete because \"sbi-kyc-verify-now.xyz\" did not resolve via DNS (host unreachable or non-existent); final destination is unverified.",
+        "Confidence is Moderate (separate from risk severity) because live destination/redirect verification could not complete for \"sbi-kyc-verify-now.xyz\".",
+        "Redirect inspection could not complete because the host 'sbi-kyc-verify-now.xyz' did not resolve via DNS; final destination content was not visually inspected.",
+        "Analysis is based solely on the provided text and URL structure without live browsing of the target site.",
+        "TruthLens AI provides an evidence-based risk assessment from submitted inputs, not legal proof or guaranteed fraud confirmation."
+      ],
+      "aiEngine": {
+        "provider": "adaption",
+        "model": "qwen3.5-397b"
+      }
+    },
+    {
       "id": "95513d8f-6bcd-434b-aa3c-3dfb4835b0dc",
       "createdAt": "2026-11-30T14:11:40.322Z",
       "contentType": "url",

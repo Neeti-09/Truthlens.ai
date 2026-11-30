@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -10,13 +10,16 @@ import {
   Download,
   ExternalLink,
   Info,
+  Loader2,
   Lock,
   MessageSquareQuote,
   RotateCcw,
+  Send,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
-import type { ScanRecord, SignalSource } from '../types/scan';
+import type { AssistantMessage, ScanRecord, SignalSource } from '../types/scan';
+import { sendAssistantMessage } from '../lib/api';
 import { CONTENT_TYPE_META, formatScanDate, getRiskAppearance } from '../lib/riskHelpers';
 
 function formatSignalSourceLabel(source: SignalSource): string {
@@ -76,6 +79,13 @@ function buildPlainTextReport(scan: ScanRecord): string {
   return lines.join('\n');
 }
 
+const INLINE_QUICK_QUESTIONS = [
+  'Why is this suspicious?',
+  'Explain this risk score.',
+  'How can I verify this sender?',
+  'What should I do next?',
+];
+
 export function ScanResultsView({
   scan,
   onScanAgain,
@@ -83,6 +93,73 @@ export function ScanResultsView({
 }: ScanResultsViewProps) {
   const [copiedReport, setCopiedReport] = useState(false);
   const [copiedReplyIndex, setCopiedReplyIndex] = useState<number | null>(null);
+  const [qaMessages, setQaMessages] = useState<AssistantMessage[]>([]);
+  const [qaInput, setQaInput] = useState('');
+  const [qaStreamingText, setQaStreamingText] = useState('');
+  const [isAsking, setIsAsking] = useState(false);
+  const [qaError, setQaError] = useState<string | null>(null);
+  const qaAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    qaAbortRef.current?.abort();
+    setQaMessages([]);
+    setQaInput('');
+    setQaStreamingText('');
+    setIsAsking(false);
+    setQaError(null);
+    return () => {
+      qaAbortRef.current?.abort();
+    };
+  }, [scan.id]);
+
+  const handleAskInline = async (overrideQuestion?: string) => {
+    const question = (overrideQuestion ?? qaInput).trim();
+    if (!question || isAsking) return;
+
+    setQaError(null);
+    const userMsg: AssistantMessage = {
+      id: `q-${Date.now()}`,
+      role: 'user',
+      content: question,
+      createdAt: new Date().toISOString(),
+    };
+    const priorHistory = qaMessages;
+    setQaMessages([...priorHistory, userMsg]);
+    if (!overrideQuestion) setQaInput('');
+    setQaStreamingText('');
+    setIsAsking(true);
+
+    qaAbortRef.current?.abort();
+    const controller = new AbortController();
+    qaAbortRef.current = controller;
+
+    try {
+      const res = await sendAssistantMessage({
+        message: question,
+        language: 'en',
+        scanId: scan.id,
+        history: priorHistory,
+        signal: controller.signal,
+        onToken: (partial) => setQaStreamingText(partial),
+      });
+      setQaMessages((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: 'assistant',
+          content: res.reply,
+          createdAt: new Date().toISOString(),
+        },
+      ]);
+      setQaStreamingText('');
+    } catch (err) {
+      if (err instanceof Error && err.message === 'Request cancelled.') return;
+      setQaError(err instanceof Error ? err.message : 'Unable to reach TruthLens Assistant.');
+      setQaStreamingText('');
+    } finally {
+      setIsAsking(false);
+    }
+  };
 
   const risk = getRiskAppearance(scan.riskLevel);
   const radius = 52;
@@ -511,6 +588,103 @@ export function ScanResultsView({
             </div>
           </div>
         )}
+      </div>
+
+      {/* Contextual Inline Ask TruthLens */}
+      <div className="rounded-2xl border border-[#A78BFA]/35 bg-[#202020] p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <Bot className="h-5 w-5 text-[#A78BFA] shrink-0 mt-0.5" />
+            <div>
+              <h2 className="font-display text-lg font-bold text-[#F4F0E8]">Ask TruthLens</h2>
+              <p className="text-xs text-[#AAA9A6] mt-0.5">
+                Ask about this report in plain language. Answers reuse verified evidence below and
+                distinguish observed facts from AI inference.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onAskAssistant(scan)}
+            className="self-start sm:self-auto text-xs font-medium text-[#A78BFA] hover:text-[#FFD447] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            Open Full Co-Pilot
+          </button>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {INLINE_QUICK_QUESTIONS.map((q) => (
+            <button
+              key={q}
+              type="button"
+              disabled={isAsking}
+              onClick={() => handleAskInline(q)}
+              className="rounded-xl border border-[#383838] bg-[#161616] px-3 py-1.5 text-xs font-medium text-[#F4F0E8] hover:border-[#FF762E]/70 hover:text-[#FFD447] transition-colors cursor-pointer disabled:opacity-50"
+            >
+              {q}
+            </button>
+          ))}
+        </div>
+
+        {(qaMessages.length > 0 || isAsking) && (
+          <div className="space-y-3 pt-2 border-t border-[#383838]">
+            {qaMessages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`rounded-xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                  msg.role === 'user'
+                    ? 'border border-[#FF762E]/35 bg-[#FF762E]/10 text-[#F4F0E8]'
+                    : 'border border-[#383838] bg-[#161616] text-[#F4F0E8]'
+                }`}
+              >
+                <p className="text-[11px] font-semibold mb-1 text-[#FFD447]">
+                  {msg.role === 'user' ? 'You' : 'TruthLens Evidence Answer'}
+                </p>
+                {msg.content}
+              </div>
+            ))}
+
+            {isAsking && (
+              <div className="rounded-xl border border-[#383838] bg-[#161616] px-4 py-3 text-sm text-[#F4F0E8] whitespace-pre-wrap">
+                <div className="flex items-center gap-2 text-[11px] font-semibold text-[#A78BFA] mb-1">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <span>{qaStreamingText ? 'TruthLens Evidence Answer' : 'Reviewing verified report evidence...'}</span>
+                </div>
+                {qaStreamingText || null}
+              </div>
+            )}
+          </div>
+        )}
+
+        {qaError && (
+          <div className="rounded-xl border border-[#FF525C]/50 bg-[#FF525C]/10 px-4 py-2.5 text-xs text-[#FF525C]">
+            {qaError}
+          </div>
+        )}
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleAskInline();
+          }}
+          className="flex items-center gap-2.5"
+        >
+          <input
+            type="text"
+            value={qaInput}
+            onChange={(e) => setQaInput(e.target.value)}
+            placeholder="Ask a follow-up question about this scan report..."
+            className="flex-1 rounded-xl border border-[#383838] bg-[#141414] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder:text-[#AAA9A6]/50 focus:border-[#FF762E] focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={isAsking || !qaInput.trim()}
+            className="neon-gradient-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold disabled:opacity-50 cursor-pointer shrink-0"
+          >
+            <Send className="h-3.5 w-3.5" />
+            <span>Ask</span>
+          </button>
+        </form>
       </div>
 
       {/* Important Limitations */}

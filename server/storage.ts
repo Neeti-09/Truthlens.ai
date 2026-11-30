@@ -27,6 +27,8 @@ const DEFAULT_STORE: StoreData = {
 };
 
 let writeQueue: Promise<void> = Promise.resolve();
+let cachedStore: StoreData | null = null;
+let writeSeq = 0;
 
 function ensureStoreFile(): void {
   if (!fs.existsSync(DATA_DIR)) {
@@ -37,12 +39,15 @@ function ensureStoreFile(): void {
   }
 }
 
-function readStoreSync(): StoreData {
+function getStore(): StoreData {
+  if (cachedStore) {
+    return cachedStore;
+  }
   ensureStoreFile();
   try {
     const raw = fs.readFileSync(STORE_FILE, 'utf-8');
     const parsed = JSON.parse(raw) as Partial<StoreData>;
-    return {
+    cachedStore = {
       scans: Array.isArray(parsed.scans) ? parsed.scans : [],
       settings: {
         ...DEFAULT_SETTINGS,
@@ -50,52 +55,57 @@ function readStoreSync(): StoreData {
       },
     };
   } catch {
-    return { scans: [], settings: { ...DEFAULT_SETTINGS } };
+    cachedStore = { scans: [], settings: { ...DEFAULT_SETTINGS } };
   }
+  return cachedStore;
 }
 
-function enqueueWrite(data: StoreData): Promise<void> {
+function enqueueWrite(snapshot: StoreData): Promise<void> {
+  const serialized = JSON.stringify(snapshot, null, 2);
   writeQueue = writeQueue.then(async () => {
     ensureStoreFile();
-    const tmpFile = `${STORE_FILE}.${Date.now()}.tmp`;
-    await fs.promises.writeFile(tmpFile, JSON.stringify(data, null, 2), 'utf-8');
+    writeSeq += 1;
+    const tmpFile = `${STORE_FILE}.${process.pid}.${Date.now()}.${writeSeq}.tmp`;
+    await fs.promises.writeFile(tmpFile, serialized, 'utf-8');
     await fs.promises.rename(tmpFile, STORE_FILE);
   });
   return writeQueue;
 }
 
 export function getAllScans(): ScanRecord[] {
-  const store = readStoreSync();
+  const store = getStore();
   return [...store.scans].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
   );
 }
 
 export function getScanById(id: string): ScanRecord | undefined {
-  const store = readStoreSync();
+  const store = getStore();
   return store.scans.find((s) => s.id === id);
 }
 
 export async function saveScan(record: ScanRecord): Promise<ScanRecord> {
-  const store = readStoreSync();
-  store.scans = [record, ...store.scans.filter((s) => s.id !== record.id)].slice(0, 200);
-  await enqueueWrite(store);
-  return record;
+  const store = getStore();
+  // Avoid storing large raw message/document bodies on disk; keep structured evidence & preview only
+  const { extractedText: _omittedRawText, ...sanitizedRecord } = record;
+  store.scans = [sanitizedRecord, ...store.scans.filter((s) => s.id !== record.id)].slice(0, 200);
+  await enqueueWrite({ scans: [...store.scans], settings: { ...store.settings } });
+  return sanitizedRecord;
 }
 
 export async function deleteScanById(id: string): Promise<boolean> {
-  const store = readStoreSync();
+  const store = getStore();
   const initialLen = store.scans.length;
   store.scans = store.scans.filter((s) => s.id !== id);
   if (store.scans.length === initialLen) return false;
-  await enqueueWrite(store);
+  await enqueueWrite({ scans: [...store.scans], settings: { ...store.settings } });
   return true;
 }
 
 export async function clearAllScans(): Promise<void> {
-  const store = readStoreSync();
+  const store = getStore();
   store.scans = [];
-  await enqueueWrite(store);
+  await enqueueWrite({ scans: [], settings: { ...store.settings } });
 }
 
 export function computeScanStats(scans: ScanRecord[]): ScanStats {
@@ -140,11 +150,11 @@ export function computeScanStats(scans: ScanRecord[]): ScanStats {
 }
 
 export function getSettings(): UserSettings {
-  return readStoreSync().settings;
+  return { ...getStore().settings };
 }
 
 export async function updateSettings(partial: Partial<UserSettings>): Promise<UserSettings> {
-  const store = readStoreSync();
+  const store = getStore();
   const next: UserSettings = {
     displayName:
       typeof partial.displayName === 'string' && partial.displayName.trim().length > 0
@@ -162,6 +172,6 @@ export async function updateSettings(partial: Partial<UserSettings>): Promise<Us
         : store.settings.preferredEngine,
   };
   store.settings = next;
-  await enqueueWrite(store);
-  return next;
+  await enqueueWrite({ scans: [...store.scans], settings: { ...next } });
+  return { ...next };
 }

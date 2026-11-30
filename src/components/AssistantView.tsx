@@ -30,6 +30,7 @@ export function AssistantView({
   const [language, setLanguage] = useState<'en' | 'hi'>(defaultLanguage);
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [input, setInput] = useState('');
+  const [streamingReply, setStreamingReply] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -55,6 +56,7 @@ export function AssistantView({
     const nextHistory = [...messages, userMsg];
     setMessages(nextHistory);
     if (!overridePrompt) setInput('');
+    setStreamingReply('');
     setIsSending(true);
 
     try {
@@ -63,6 +65,7 @@ export function AssistantView({
         language: targetLang,
         scanId: selectedScanId || undefined,
         history: messages,
+        onToken: (partial) => setStreamingReply(partial),
       });
 
       const assistantMsg: AssistantMessage = {
@@ -72,8 +75,10 @@ export function AssistantView({
         createdAt: new Date().toISOString(),
       };
       setMessages([...nextHistory, assistantMsg]);
+      setStreamingReply('');
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Assistant request failed.');
+      setStreamingReply('');
     } finally {
       setIsSending(false);
     }
@@ -218,9 +223,12 @@ export function AssistantView({
 
           {isSending && (
             <div className="flex justify-start">
-              <div className="rounded-2xl border border-[#383838] bg-[#202020] px-4 py-3 text-xs text-[#AAA9A6] flex items-center gap-2">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#FF9A4D]" />
-                <span>Reviewing scan evidence...</span>
+              <div className="max-w-[85%] rounded-2xl border border-[#383838] bg-[#202020] px-4 py-3 text-sm leading-relaxed text-[#F4F0E8] whitespace-pre-wrap">
+                <div className="flex items-center gap-2 text-xs text-[#AAA9A6] mb-1">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#FF9A4D]" />
+                  <span>{streamingReply ? 'TruthLens AI Assistant' : 'Reviewing scan evidence...'}</span>
+                </div>
+                {streamingReply || null}
               </div>
             </div>
           )}

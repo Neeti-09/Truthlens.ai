@@ -11,9 +11,24 @@ async function fetchWithTimeout(
   url: string,
   init: RequestInit,
   timeoutMs: number,
+  externalSignal?: AbortSignal,
 ): Promise<Response> {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  let timedOut = false;
+  const timer = window.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  const onExternalAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort();
+    } else {
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+  }
+
   try {
     return await fetch(url, {
       ...init,
@@ -22,6 +37,9 @@ async function fetchWithTimeout(
     });
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') {
+      if (!timedOut && externalSignal?.aborted) {
+        throw new Error('Request cancelled.');
+      }
       throw new Error(
         'The analysis request timed out. The AI provider may be temporarily busy—please retry.',
       );
@@ -29,6 +47,7 @@ async function fetchWithTimeout(
     throw err;
   } finally {
     window.clearTimeout(timer);
+    externalSignal?.removeEventListener('abort', onExternalAbort);
   }
 }
 
@@ -130,12 +149,68 @@ export async function clearScans(): Promise<{ cleared: boolean; stats: ScanStats
   return readJsonResponse<{ cleared: boolean; stats: ScanStats }>(res);
 }
 
+async function consumeSseFrames(
+  body: ReadableStream<Uint8Array>,
+  onEvent: (eventName: string, payload: Record<string, unknown>) => void,
+): Promise<void> {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+
+  const processFrame = (frame: string) => {
+    const lines = frame.split(/\r?\n/);
+    let eventName = 'message';
+    const dataLines: string[] = [];
+
+    for (const line of lines) {
+      if (line.startsWith('event:')) {
+        eventName = line.slice(6).trim();
+      } else if (line.startsWith('data:')) {
+        dataLines.push(line.slice(5).trim());
+      }
+    }
+
+    if (dataLines.length === 0) return;
+    let payload: Record<string, unknown>;
+    try {
+      payload = JSON.parse(dataLines.join('\n')) as Record<string, unknown>;
+    } catch {
+      return;
+    }
+    onEvent(eventName, payload);
+  };
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let sepIdx = buffer.search(/\r?\n\r?\n/);
+    while (sepIdx !== -1) {
+      const frame = buffer.slice(0, sepIdx);
+      const matchLen = buffer.slice(sepIdx).startsWith('\r\n\r\n') ? 4 : 2;
+      buffer = buffer.slice(sepIdx + matchLen);
+      if (frame.trim()) {
+        processFrame(frame);
+      }
+      sepIdx = buffer.search(/\r?\n\r?\n/);
+    }
+  }
+
+  const tail = decoder.decode();
+  if (tail) buffer += tail;
+  if (buffer.trim()) {
+    processFrame(buffer);
+  }
+}
+
 export async function submitScan(params: {
   contentType: ScanContentType;
   textInput?: string;
   urlInput?: string;
   qrPayload?: string;
   file?: File | null;
+  onProgress?: (message: string) => void;
+  signal?: AbortSignal;
 }): Promise<ScanRecord> {
   const formData = new FormData();
   formData.append('contentType', params.contentType);
@@ -144,16 +219,42 @@ export async function submitScan(params: {
   if (params.qrPayload) formData.append('qrPayload', params.qrPayload);
   if (params.file) formData.append('file', params.file);
 
+  const wantsStream = Boolean(params.onProgress);
   const res = await fetchWithTimeout(
-    '/api/scan',
+    wantsStream ? '/api/scan?stream=1' : '/api/scan',
     {
       method: 'POST',
-      headers: { Accept: 'application/json' },
+      headers: {
+        Accept: wantsStream ? 'text/event-stream, application/json' : 'application/json',
+      },
       body: formData,
     },
     65000,
+    params.signal,
   );
-  return readJsonResponse<ScanRecord>(res);
+
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  if (!contentType.includes('text/event-stream') || !res.body) {
+    return readJsonResponse<ScanRecord>(res);
+  }
+
+  let finalRecord: ScanRecord | null = null;
+  await consumeSseFrames(res.body, (eventName, payload) => {
+    if (eventName === 'progress' && typeof payload.message === 'string') {
+      params.onProgress?.(payload.message);
+    } else if (eventName === 'error') {
+      const msg = typeof payload.error === 'string' ? payload.error : 'Scan failed.';
+      throw new Error(msg);
+    } else if (eventName === 'result' && payload.record && typeof payload.record === 'object') {
+      finalRecord = payload.record as ScanRecord;
+    }
+  });
+
+  if (!finalRecord) {
+    throw new Error('Analysis stream closed before delivering a complete report. Please retry.');
+  }
+
+  return finalRecord;
 }
 
 export async function sendAssistantMessage(params: {
@@ -161,15 +262,49 @@ export async function sendAssistantMessage(params: {
   language: 'en' | 'hi';
   scanId?: string;
   history: AssistantMessage[];
+  onToken?: (partialReply: string) => void;
+  signal?: AbortSignal;
 }): Promise<{ reply: string; provider: 'adaption' | 'gemini'; model: string }> {
+  const wantsStream = Boolean(params.onToken);
   const res = await fetchWithTimeout(
-    '/api/assistant',
+    wantsStream ? '/api/assistant?stream=1' : '/api/assistant',
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(params),
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: wantsStream ? 'text/event-stream, application/json' : 'application/json',
+      },
+      body: JSON.stringify({
+        message: params.message,
+        language: params.language,
+        scanId: params.scanId,
+        history: params.history,
+      }),
     },
-    50000,
+    45000,
+    params.signal,
   );
-  return readJsonResponse<{ reply: string; provider: 'adaption' | 'gemini'; model: string }>(res);
+
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  if (!contentType.includes('text/event-stream') || !res.body) {
+    return readJsonResponse<{ reply: string; provider: 'adaption' | 'gemini'; model: string }>(res);
+  }
+
+  let finalResult: { reply: string; provider: 'adaption' | 'gemini'; model: string } | null = null;
+  await consumeSseFrames(res.body, (eventName, payload) => {
+    if (eventName === 'token' && typeof payload.partial === 'string') {
+      params.onToken?.(payload.partial);
+    } else if (eventName === 'error') {
+      const msg = typeof payload.error === 'string' ? payload.error : 'Assistant request failed.';
+      throw new Error(msg);
+    } else if (eventName === 'result' && typeof payload.reply === 'string') {
+      finalResult = payload as { reply: string; provider: 'adaption' | 'gemini'; model: string };
+    }
+  });
+
+  if (!finalResult) {
+    throw new Error('Assistant stream closed before finishing. Please retry.');
+  }
+
+  return finalResult;
 }

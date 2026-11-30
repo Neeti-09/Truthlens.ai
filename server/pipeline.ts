@@ -7,14 +7,14 @@ import type {
   ScanRecord,
   UrlInspectionResult,
 } from '../src/types/scan.ts';
-import { resolveAiProvider, runAiContextualAnalysis } from './aiAnalyzer.ts';
+import { resolveAiProvider, runAiContextualAnalysis, type AiCallMetrics } from './aiAnalyzer.ts';
 import {
   extractTextFromPdfBuffer,
   extractUpiDetailsFromPayload,
   extractUrlsFromText,
   runDeterministicTextHeuristics,
 } from './heuristics.ts';
-import { inspectUrlSafely } from './urlInspector.ts';
+import { inspectUrlSafely, normalizeUserUrl } from './urlInspector.ts';
 
 export interface ScanPipelineInput {
   contentType: ScanContentType;
@@ -44,7 +44,57 @@ export class ValidationError extends Error {
   }
 }
 
-export async function executeScanPipeline(input: ScanPipelineInput): Promise<ScanRecord> {
+export interface ScanProgressEvent {
+  stage: string;
+  message: string;
+}
+
+export interface ScanTimings {
+  validateExtractMs: number;
+  urlInspectMs: number;
+  heuristicsMs: number;
+  aiMs: number;
+  verifyMs: number;
+  totalPipelineMs: number;
+  cached?: boolean;
+  aiMetrics: Partial<AiCallMetrics>;
+}
+
+const SCAN_RESULT_CACHE = new Map<string, { record: ScanRecord; expiresAt: number }>();
+const MAX_CACHE_ENTRIES = 100;
+
+function computeScanCacheKey(params: {
+  contentType: ScanContentType;
+  provider: string;
+  model: string;
+  trimmedText: string;
+  trimmedUrl: string;
+  trimmedQr: string;
+  fileBuffer?: Buffer;
+}): string {
+  const hash = crypto.createHash('sha256');
+  hash.update(
+    `${params.contentType}|${params.provider}|${params.model}|${params.trimmedText}|${params.trimmedUrl}|${params.trimmedQr}`,
+  );
+  if (params.fileBuffer) {
+    hash.update('|file:');
+    hash.update(params.fileBuffer);
+  }
+  return hash.digest('hex');
+}
+
+export async function executeScanPipeline(
+  input: ScanPipelineInput,
+  options?: {
+    timingsOut?: ScanTimings;
+    onProgress?: (event: ScanProgressEvent) => void;
+    bypassCache?: boolean;
+  },
+): Promise<ScanRecord> {
+  const pipelineStart = Date.now();
+  const emitProgress = (stage: string, message: string) => {
+    options?.onProgress?.({ stage, message });
+  };
   const { contentType, file, preferredEngine } = input;
   const trimmedText = (input.textInput || '').trim();
   const trimmedUrl = (input.urlInput || '').trim();
@@ -52,6 +102,9 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
 
   // Stage 1: Strict input & file validation
   if (file) {
+    if (file.size === 0) {
+      throw new ValidationError('Uploaded file appears empty. Please select a valid file.', 400, 'EMPTY_FILE');
+    }
     if (file.size > MAX_FILE_BYTES) {
       throw new ValidationError('Uploaded file exceeds the 8 MB limit.', 400, 'FILE_TOO_LARGE');
     }
@@ -85,17 +138,36 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
     if (!trimmedUrl) {
       throw new ValidationError('Please enter a website URL or link to inspect.');
     }
+    if (trimmedUrl.length > 2048) {
+      throw new ValidationError('Submitted URL exceeds the 2,048 character limit.');
+    }
+    if (!normalizeUserUrl(trimmedUrl)) {
+      throw new ValidationError(
+        'Please enter a valid http:// or https:// website URL or domain (e.g. https://example.com).',
+        400,
+        'INVALID_URL',
+      );
+    }
   } else if (contentType === 'qr') {
     if (!file && !trimmedQr) {
       throw new ValidationError('Please upload a QR code image or paste a decoded QR payload.');
+    }
+    if (trimmedQr.length > 4096) {
+      throw new ValidationError('Decoded QR payload exceeds the 4,096 character limit.');
     }
   } else if (contentType === 'payment_image') {
     if (!file) {
       throw new ValidationError('Please upload a payment screenshot image (PNG, JPG, or WEBP).');
     }
+    if (trimmedText.length > 2000) {
+      throw new ValidationError('Payment context exceeds the 2,000 character limit.');
+    }
   } else if (contentType === 'document') {
     if (!file && !trimmedText) {
       throw new ValidationError('Please upload a PDF/image offer document or paste its text.');
+    }
+    if (trimmedText.length > 25000) {
+      throw new ValidationError('Submitted document text exceeds the 25,000 character limit.');
     }
   }
 
@@ -124,11 +196,73 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
     }
   }
 
+  // Fail fast if AI engine is unconfigured or multimodal attachment lacks vision model
+  const hasVisualNeed = Boolean(
+    fileData && (contentType === 'payment_image' || (contentType === 'qr' && !trimmedQr) || !extractedText),
+  );
+  const resolved = resolveAiProvider(preferredEngine, hasVisualNeed);
+  if ('error' in resolved) {
+    throw new ValidationError(resolved.error, 424, 'AI_NOT_CONFIGURED');
+  }
+  if (resolved.provider === 'adaption' && hasVisualNeed) {
+    throw new ValidationError(
+      'This image or scanned document requires a multimodal vision model. Enable Gemini AI in Settings (or switch engine to Auto) to inspect visuals.',
+      400,
+      'MULTIMODAL_REQUIRED',
+    );
+  }
+
+  const cacheKey = computeScanCacheKey({
+    contentType,
+    provider: resolved.provider,
+    model: resolved.model,
+    trimmedText,
+    trimmedUrl,
+    trimmedQr,
+    fileBuffer: file?.buffer,
+  });
+
+  if (!options?.bypassCache) {
+    const cachedEntry = SCAN_RESULT_CACHE.get(cacheKey);
+    if (cachedEntry) {
+      if (cachedEntry.expiresAt > Date.now()) {
+        emitProgress('cache_hit', 'Reusing verified evidence report for identical content...');
+        const reused: ScanRecord = {
+          ...cachedEntry.record,
+          id: crypto.randomUUID(),
+          createdAt: new Date().toISOString(),
+        };
+        if (options?.timingsOut) {
+          options.timingsOut.validateExtractMs = Date.now() - pipelineStart;
+          options.timingsOut.urlInspectMs = 0;
+          options.timingsOut.heuristicsMs = 0;
+          options.timingsOut.aiMs = 0;
+          options.timingsOut.verifyMs = 0;
+          options.timingsOut.totalPipelineMs = Date.now() - pipelineStart;
+          options.timingsOut.cached = true;
+          options.timingsOut.aiMetrics = {
+            provider: resolved.provider,
+            model: resolved.model,
+            aiMs: 0,
+            attempts: 0,
+            streamed: false,
+          };
+        }
+        return reused;
+      }
+      SCAN_RESULT_CACHE.delete(cacheKey);
+    }
+  }
+
+  emitProgress('extracting', 'Validating input & extracting structure...');
+
   // Stage 4: URL & QR extraction + safe inspection
+  const urlStart = Date.now();
   let urlInspection: UrlInspectionResult | undefined;
   let indiaFinancialContext = false;
 
   if (contentType === 'url') {
+    emitProgress('url_inspection', 'Inspecting domain patterns & safe redirect headers...');
     const res = await inspectUrlSafely(trimmedUrl);
     urlInspection = res.inspection;
     deterministicSignals.push(...res.signals);
@@ -179,6 +313,7 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
   } else {
     const embeddedUrls = extractUrlsFromText(extractedText);
     if (embeddedUrls.length > 0) {
+      emitProgress('url_inspection', 'Checking embedded links & deterministic heuristics...');
       const primaryUrl = embeddedUrls[0];
       const res = await inspectUrlSafely(primaryUrl);
       urlInspection = res.inspection;
@@ -186,10 +321,15 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
       if (urlInspection.limitationNote) {
         extraLimitations.push(urlInspection.limitationNote);
       }
+    } else {
+      emitProgress('heuristics', 'Running deterministic scam pattern heuristics...');
     }
   }
 
+  const urlInspectMs = Date.now() - urlStart;
+
   // Stage 5: Deterministic text heuristics
+  const heurStart = Date.now();
   if (extractedText) {
     const heur = runDeterministicTextHeuristics(extractedText, contentType);
     deterministicSignals.push(...heur.signals);
@@ -197,6 +337,7 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
       indiaFinancialContext = true;
     }
   }
+  const heuristicsMs = Date.now() - heurStart;
 
   if (contentType === 'payment_image') {
     indiaFinancialContext = true;
@@ -205,22 +346,10 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
     );
   }
 
-  // Stage 6: Resolve AI provider (never fake a scan if unconfigured)
-  const hasVisualNeed = Boolean(fileData && (contentType === 'payment_image' || !extractedText));
-  const resolved = resolveAiProvider(preferredEngine, hasVisualNeed);
-  if ('error' in resolved) {
-    throw new ValidationError(resolved.error, 424, 'AI_NOT_CONFIGURED');
-  }
-
-  if (resolved.provider === 'adaption' && fileData && !extractedText && contentType === 'payment_image') {
-    throw new ValidationError(
-      'Payment screenshot analysis requires a multimodal vision model. Enable Gemini AI in Settings (or switch engine to Auto) to inspect screenshot visuals.',
-      400,
-      'MULTIMODAL_REQUIRED',
-    );
-  }
-
   // Stage 7: Contextual AI analysis
+  emitProgress('ai_connect', `Connecting to ${resolved.model} for contextual analysis...`);
+  const aiMetrics: Partial<AiCallMetrics> = {};
+  const aiStart = Date.now();
   const aiResult = await runAiContextualAnalysis({
     provider: resolved.provider,
     model: resolved.model,
@@ -231,7 +360,12 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
     deterministicSignals,
     fileName: file?.originalname,
     fileData: resolved.provider === 'gemini' ? fileData : undefined,
+    metricsOut: aiMetrics,
+    onProgress: (message) => emitProgress('ai_streaming', message),
   });
+  const aiMs = Date.now() - aiStart;
+  const verifyStart = Date.now();
+  emitProgress('verifying', 'Verifying evidence grounding & calibrating risk score...');
 
   // Stage 8: Evidence-integrity verification, sanitization & categorization
   const sanitizeAbsoluteClaims = (text: string): string =>
@@ -529,14 +663,23 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
     (file ? `${file.originalname}${extractedText ? ` — ${extractedText.slice(0, 110)}` : ''}` : '') ||
     trimmedText.slice(0, 140);
 
-  return {
+  if (options?.timingsOut) {
+    options.timingsOut.validateExtractMs = urlStart - pipelineStart;
+    options.timingsOut.urlInspectMs = urlInspectMs;
+    options.timingsOut.heuristicsMs = heuristicsMs;
+    options.timingsOut.aiMs = aiMs;
+    options.timingsOut.verifyMs = Date.now() - verifyStart;
+    options.timingsOut.totalPipelineMs = Date.now() - pipelineStart;
+    options.timingsOut.aiMetrics = aiMetrics;
+  }
+
+  const record: ScanRecord = {
     id: crypto.randomUUID(),
     createdAt: new Date().toISOString(),
     contentType,
     inputPreview: inputPreview || 'Submitted content',
     fileName: file?.originalname,
     fileSize: file?.size,
-    extractedText: (aiResult.extractedTextFromVisual || extractedText || '').slice(0, 4000) || undefined,
     qrPayload: trimmedQr || undefined,
     urlInspection,
     paymentDetails: aiResult.paymentDetails,
@@ -554,4 +697,16 @@ export async function executeScanPipeline(input: ScanPipelineInput): Promise<Sca
       model: resolved.model,
     },
   };
+
+  if (SCAN_RESULT_CACHE.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = SCAN_RESULT_CACHE.keys().next().value;
+    if (oldestKey) SCAN_RESULT_CACHE.delete(oldestKey);
+  }
+  const ttlMs = contentType === 'url' || contentType === 'qr' ? 15 * 60 * 1000 : 30 * 60 * 1000;
+  SCAN_RESULT_CACHE.set(cacheKey, {
+    record,
+    expiresAt: Date.now() + ttlMs,
+  });
+
+  return record;
 }

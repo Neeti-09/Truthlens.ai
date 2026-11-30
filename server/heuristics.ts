@@ -39,9 +39,24 @@ export async function extractTextFromPdfBuffer(buffer: Buffer): Promise<{
 }
 
 export function extractUrlsFromText(text: string): string[] {
-  const matches = text.match(/https?:\/\/[^\s<>"')\]]+/gi) || [];
-  const cleaned = matches.map((u) => u.replace(/[.,;!?]+$/, ''));
-  return Array.from(new Set(cleaned)).slice(0, 8);
+  const httpMatches = text.match(/https?:\/\/[^\s<>"')\]]+/gi) || [];
+  const cleanedHttp = httpMatches.map((u) => u.replace(/[.,;!?]+$/, ''));
+
+  // Also catch schemeless links with explicit path (e.g. sbi-kyc.xyz/login or bit.ly/3abc) without catching email addresses
+  const bareMatches: string[] = [];
+  const bareRegex =
+    /(?:^|[\s(])((?:bit\.ly|tinyurl\.com|t\.co|cutt\.ly|rb\.gy|is\.gd|shorturl\.at|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:xyz|top|click|tk|ml|ga|cf|gq|zip|cfd|icu|buzz|com|in|co\.in|org|net|info))\/[^\s<>"')\]]+)/gi;
+  let match: RegExpExecArray | null;
+  while ((match = bareRegex.exec(text)) !== null) {
+    const candidate = match[1].replace(/[.,;!?]+$/, '');
+    const matchStart = match.index + match[0].indexOf(match[1]);
+    const prevChar = matchStart > 0 ? text[matchStart - 1] : '';
+    if (prevChar !== '@' && !/^https?:\/\//i.test(candidate)) {
+      bareMatches.push(`https://${candidate}`);
+    }
+  }
+
+  return Array.from(new Set([...cleanedHttp, ...bareMatches])).slice(0, 8);
 }
 
 export function extractUpiDetailsFromPayload(payload: string): {
@@ -180,6 +195,43 @@ export function runDeterministicTextHeuristics(
       severity: 'warning',
       source: 'deterministic',
     });
+  }
+
+  if (contentType === 'email') {
+    const fromBrandFreeMatch = text.match(
+      /from:\s*[^\n<]*\b(bank|sbi|hdfc|icici|paypal|amazon|apple|microsoft|support|billing|security|payroll|hr)\b[^\n<]*<([a-z0-9._%+-]+@(?:gmail\.com|yahoo\.com|hotmail\.com|outlook\.com|rediffmail\.com))>/i,
+    );
+    if (fromBrandFreeMatch) {
+      const snippet = fromBrandFreeMatch[0].trim().slice(0, 120);
+      signals.push({
+        id: 'heur-email-free-brand-sender',
+        category: 'Sender Mismatch',
+        title: 'Official-sounding sender uses free webmail address',
+        detail: `The email header "${snippet}" pairs a corporate or support name with a public webmail address rather than an official organization domain.`,
+        evidence: snippet,
+        severity: 'danger',
+        source: 'deterministic',
+      });
+    }
+
+    const fromDomainMatch = text.match(/from:[^\n]*@([a-z0-9.-]+\.[a-z]{2,})/i);
+    const replyToDomainMatch = text.match(/reply-to:[^\n]*@([a-z0-9.-]+\.[a-z]{2,})/i);
+    if (
+      fromDomainMatch &&
+      replyToDomainMatch &&
+      fromDomainMatch[1].toLowerCase() !== replyToDomainMatch[1].toLowerCase()
+    ) {
+      const snippet = `${fromDomainMatch[0].trim()} | ${replyToDomainMatch[0].trim()}`.slice(0, 140);
+      signals.push({
+        id: 'heur-email-replyto-mismatch',
+        category: 'Header Anomaly',
+        title: 'From and Reply-To email domains do not match',
+        detail: `The email displays sender domain "${fromDomainMatch[1]}" while directing replies to "${replyToDomainMatch[1]}".`,
+        evidence: snippet,
+        severity: 'warning',
+        source: 'deterministic',
+      });
+    }
   }
 
   const indiaFinancialContext =

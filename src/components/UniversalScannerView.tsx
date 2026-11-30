@@ -1,4 +1,4 @@
-import { useRef, useState, type DragEvent } from 'react';
+import { useEffect, useRef, useState, type DragEvent } from 'react';
 import {
   AlertTriangle,
   Briefcase,
@@ -77,8 +77,16 @@ export function UniversalScannerView({
   const [scanStageText, setScanStageText] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const scanAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      scanAbortRef.current?.abort();
+    };
+  }, []);
 
   const handleModeChange = (next: ScanContentType) => {
+    scanAbortRef.current?.abort();
     setMode(next);
     setErrorMsg(null);
     setSelectedFile(null);
@@ -89,6 +97,10 @@ export function UniversalScannerView({
 
   const validateAndAttachFile = async (file: File) => {
     setErrorMsg(null);
+    if (file.size === 0) {
+      setErrorMsg('Uploaded file appears empty. Please choose a valid file.');
+      return;
+    }
     if (file.size > MAX_FILE_BYTES) {
       setErrorMsg('File exceeds the 8 MB limit. Please choose a smaller file.');
       return;
@@ -139,6 +151,7 @@ export function UniversalScannerView({
   };
 
   const handleRunScan = async () => {
+    if (isScanning) return;
     setErrorMsg(null);
 
     if ((mode === 'message' || mode === 'email') && textInput.trim().length < 6) {
@@ -163,18 +176,10 @@ export function UniversalScannerView({
     }
 
     setIsScanning(true);
-    const stages = [
-      'Validating input & extracting structure...',
-      'Checking URLs, QR payloads & deterministic heuristics...',
-      'Running AI contextual & psychological trap reasoning...',
-      'Aggregating evidence report & safe next steps...',
-    ];
-    let stageIndex = 0;
-    setScanStageText(stages[0]);
-    const interval = window.setInterval(() => {
-      stageIndex = Math.min(stageIndex + 1, stages.length - 1);
-      setScanStageText(stages[stageIndex]);
-    }, 1100);
+    setScanStageText('Starting real-time safety analysis...');
+    scanAbortRef.current?.abort();
+    const controller = new AbortController();
+    scanAbortRef.current = controller;
 
     try {
       const result = await submitScan({
@@ -183,11 +188,12 @@ export function UniversalScannerView({
         urlInput: urlInput.trim() || undefined,
         qrPayload: qrPayload.trim() || undefined,
         file: selectedFile,
+        signal: controller.signal,
+        onProgress: (message) => setScanStageText(message),
       });
-      window.clearInterval(interval);
       onScanComplete(result);
     } catch (err) {
-      window.clearInterval(interval);
+      if (err instanceof Error && err.message === 'Request cancelled.') return;
       setErrorMsg(err instanceof Error ? err.message : 'Scan failed. Please try again.');
     } finally {
       setIsScanning(false);

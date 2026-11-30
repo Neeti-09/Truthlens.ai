@@ -85,17 +85,45 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleScanComplete = async (record: ScanRecord) => {
+  const handleScanComplete = (record: ScanRecord) => {
     setActiveScan(record);
     setPage('results');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    try {
-      const refreshed = await fetchScans();
-      setScans(refreshed.scans);
-      setStats(refreshed.stats);
-    } catch {
-      setScans((prev) => [record, ...prev]);
+    const nextScans = [record, ...scans.filter((s) => s.id !== record.id)].slice(0, 200);
+    const byContentType: Record<ScanContentType, number> = {
+      message: 0,
+      email: 0,
+      url: 0,
+      qr: 0,
+      payment_image: 0,
+      document: 0,
+    };
+    let highOrCriticalCount = 0;
+    let mediumCount = 0;
+    let lowCount = 0;
+    let unableCount = 0;
+    for (const s of nextScans) {
+      if (s.contentType in byContentType) byContentType[s.contentType] += 1;
+      if (s.riskLevel === 'High Risk' || s.riskLevel === 'Critical Risk') {
+        highOrCriticalCount += 1;
+      } else if (s.riskLevel === 'Medium Risk') {
+        mediumCount += 1;
+      } else if (s.riskLevel === 'Low Risk') {
+        lowCount += 1;
+      } else {
+        unableCount += 1;
+      }
     }
+    setScans(nextScans);
+    setStats({
+      totalScans: nextScans.length,
+      highOrCriticalCount,
+      mediumCount,
+      lowCount,
+      unableCount,
+      byContentType,
+      lastScanAt: nextScans[0]?.createdAt ?? null,
+    });
   };
 
   const handleOpenReport = (scan: ScanRecord) => {

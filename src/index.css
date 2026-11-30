@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-main: #101010;
+  --bg-secondary: #181818;
+  --bg-card: #202020;
+  --bg-elevated: #282828;
+  --border-hairline: #383838;
+  --accent-orange: #FF762E;
+  --accent-yellow: #FFD447;
+  --accent-glow: #FF9A4D;
+  --text-main: #F4F0E8;
+  --text-muted: #AAA9A6;
+  --semantic-success: #63DDA0;
+  --semantic-danger: #FF525C;
+  --semantic-purple: #A78BFA;
+}
+
+html {
+  background-color: #101010;
+  color: #F4F0E8;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #101010;
+  color: #F4F0E8;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark glass card */
+.glass-surface {
+  background: linear-gradient(180deg, rgba(34, 34, 34, 0.88) 0%, rgba(24, 24, 24, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid #383838;
+}
+
+.neon-gradient-btn {
+  background: linear-gradient(135deg, #FF762E 0%, #FFD447 100%);
+  color: #101010;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+}
+
+.neon-gradient-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px -6px rgba(255, 118, 46, 0.45), 0 0 18px -4px rgba(255, 212, 71, 0.25);
+  filter: brightness(1.04);
+}
+
+.neon-gradient-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Subtle dot-grid backdrop */
+.truthlens-grid-bg {
+  background-image: radial-gradient(rgba(255, 118, 46, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes ringRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringRotateReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scanSweep {
+  0%, 100% {
+    transform: translateY(-10%);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(110%);
+    opacity: 0.85;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-ring-slow {
+  animation: ringRotate 26s linear infinite;
+}
+
+.animate-ring-reverse {
+  animation: ringRotateReverse 19s linear infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ring-slow,
+  .animate-ring-reverse,
+  .animate-scan-sweep,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #323232;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF762E;
+}

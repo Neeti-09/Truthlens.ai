@@ -1,0 +1,8 @@
+{
+  "name": "TruthLens AI",
+  "description": "See Beyond What You See. AI-powered digital safety command center for analyzing suspicious messages, payment screenshots, phishing URLs, QR codes, and documents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
